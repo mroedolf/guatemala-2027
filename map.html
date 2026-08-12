@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route map · Guatemala + El Salvador / Belize · 30 Jan – 19 Feb 2027</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Karla:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8EDE6;--card:#F5F8F3;--ink:#13231F;--soft:#4E605A;
+  --jade:#0E5A48;--lagoon:#0A6B78;--sulfur:#8E7409;--line:#C4D0C2;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Karla",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:var(--sans);color:var(--ink);background:var(--paper)}
+#map{position:absolute;inset:0;background:var(--paper)}
+
+/* ---------- panel ---------- */
+.panel{
+  position:absolute;top:16px;left:16px;z-index:1000;width:340px;max-width:calc(100vw - 32px);
+  background:var(--paper);border:1px solid var(--ink);
+  max-height:calc(100vh - 32px);display:flex;flex-direction:column;
+  box-shadow:0 2px 0 rgba(19,35,31,.16);
+}
+.phead{padding:16px 18px 14px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
+.phead h1{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.04;letter-spacing:-.02em;margin:0 0 8px}
+.phead p{margin:0;font-size:13px;line-height:1.45;color:var(--soft)}
+
+.toggle{display:flex;border-bottom:1px solid var(--line)}
+.toggle button{
+  flex:1;appearance:none;border:0;border-right:1px solid var(--line);background:var(--paper);
+  padding:11px 6px;cursor:pointer;color:var(--soft);
+  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+}
+.toggle button:last-child{border-right:0}
+.toggle button:hover{background:var(--card)}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.toggle button:focus-visible{outline:2px solid var(--sulfur);outline-offset:-3px}
+
+.legend{padding:13px 18px;border-bottom:1px solid var(--line);font-size:12px;color:var(--soft)}
+.lrow{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.lrow:last-child{margin-bottom:0}
+.lrow svg{flex:none}
+.lnote{font-family:var(--mono);font-size:10px;line-height:1.5;margin:10px 0 0;color:var(--soft)}
+
+.stops{overflow-y:auto;padding:6px 0 10px;flex:1;min-height:80px}
+.grp{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
+  padding:12px 18px 6px;color:var(--soft)}
+.stop{
+  display:flex;gap:11px;align-items:baseline;width:100%;text-align:left;
+  appearance:none;border:0;background:none;cursor:pointer;padding:6px 18px;font:inherit;
+}
+.stop:hover{background:var(--card)}
+.stop:focus-visible{outline:2px solid var(--sulfur);outline-offset:-2px}
+.stop .d{font-family:var(--mono);font-size:10.5px;color:var(--soft);flex:none;width:34px;padding-top:2px}
+.stop .n{font-size:14px;line-height:1.35}
+.stop .n small{display:block;font-family:var(--mono);font-size:10px;color:var(--soft);letter-spacing:.02em}
+.stop.sv .n{color:var(--jade)}
+.stop.bz .n{color:var(--lagoon)}
+
+.pfoot{padding:10px 18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9.5px;line-height:1.5;color:var(--soft)}
+.collapse{display:none}
+
+/* ---------- markers ---------- */
+.pin{
+  width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:11px;font-weight:500;
+  background:var(--paper);border:1.5px solid var(--ink);color:var(--ink);
+}
+.pin.sv{border-color:var(--jade);color:var(--jade)}
+.pin.bz{border-color:var(--lagoon);color:var(--lagoon)}
+.pin.air{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pin.air.sv{background:var(--jade);border-color:var(--jade);color:#fff}
+.pin.air.bz{background:var(--lagoon);border-color:var(--lagoon);color:#fff}
+.pin.spur{width:21px;height:21px;font-size:9px;border-style:dashed}
+
+.leaflet-popup-content-wrapper{border-radius:0;background:var(--paper);border:1px solid var(--ink);box-shadow:0 2px 0 rgba(19,35,31,.14)}
+.leaflet-popup-tip{background:var(--paper);border:1px solid var(--ink)}
+.leaflet-popup-content{margin:12px 14px;font-family:var(--sans);font-size:13.5px;line-height:1.5;color:var(--ink);width:222px!important}
+.pt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);display:block;margin-bottom:3px}
+.pn2{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:-.01em;display:block;margin-bottom:5px;line-height:1.15}
+.leaflet-container{font-family:var(--sans)}
+.leaflet-bar a{border-radius:0!important;color:var(--ink)!important}
+.leaflet-control-attribution{font-family:var(--mono);font-size:9px!important;background:rgba(232,237,230,.86)!important}
+
+@media(max-width:760px){
+  .panel{top:8px;left:8px;right:8px;width:auto;max-height:52vh}
+  .phead h1{font-size:21px}
+  .collapse{
+    display:block;position:absolute;top:12px;right:12px;appearance:none;background:none;border:1px solid var(--line);
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;cursor:pointer;color:var(--soft);
+  }
+  .panel.min .legend,.panel.min .stops,.panel.min .pfoot,.panel.min .phead p{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div id="map" role="application" aria-label="Interactive route map of the Guatemala trip with El Salvador and Belize variants"></div>
+
+<div class="panel" id="panel">
+  <button class="collapse" id="collapse" aria-expanded="true">Hide</button>
+  <div class="phead">
+    <p class="eyebrow">19 days · 30 Jan – 19 Feb 2027</p>
+    <h1>Two tails, one spine</h1>
+    <p>Days 1–11 are identical in both plans. Pick a tail to see where they part company.</p>
+  </div>
+
+  <div class="toggle" role="group" aria-label="Choose which route to display">
+    <button id="b-both" aria-pressed="true">Both</button>
+    <button id="b-sv" aria-pressed="false">El Salvador</button>
+    <button id="b-bz" aria-pressed="false">Belize</button>
+  </div>
+
+  <div class="legend">
+    <div class="lrow"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" stroke="#13231F" stroke-width="3"/></svg> Road — shuttle or bus</div>
+    <div class="lrow"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" stroke="#8E7409" stroke-width="4"/></svg> The two brutal shuttle days (8–10 h)</div>
+    <div class="lrow"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" stroke="#13231F" stroke-width="2" stroke-dasharray="2 7"/></svg> Flight</div>
+    <div class="lrow"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" stroke="#0A6B78" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round"/></svg> Boat</div>
+    <div class="lrow"><svg width="30" height="12"><line x1="0" y1="6" x2="30" y2="6" stroke="#4E605A" stroke-width="1.5" stroke-dasharray="4 4"/></svg> Day trip out and back</div>
+    <p class="lnote">Lines show sequence, not road geometry. Real driving routes wind considerably more — budget the times in the dossiers, not the distances here.</p>
+  </div>
+
+  <div class="stops" id="stops"></div>
+
+  <div class="pfoot">Click any stop to fly to it. Numbers are day numbers.<br><a href="./" style="color:var(--jade)">Overview</a> · <a href="el-salvador.html" style="color:var(--jade)">El Salvador</a> · <a href="belize.html" style="color:var(--jade)">Belize</a></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+"use strict";
+
+var INK="#13231F", JADE="#0E5A48", LAG="#0A6B78", SUL="#8E7409", SOFT="#4E605A";
+
+/* ---------------- stops ---------------- */
+/* [id, name, lat, lng, day label, kind, blurb]  kind: hub|air|spur */
+var SHARED=[
+ ["gua","Guatemala City (GUA)",14.5833,-90.5275,"00 / 20","air","Land mid-afternoon off the Iberia nonstop from Madrid. Shuttle straight out — you don't need to stay here."],
+ ["ant","Antigua",14.5572969,-90.7332233,"01–04","hub","Colonial base camp at 1,530 m. Cobbles, ruined convents, coffee fincas in harvest, and the launchpad for Acatenango."],
+ ["aca","Acatenango base camp",14.5008,-90.8759,"03–04","spur","Overnight trek to 3,500 m with Fuego erupting through the night. Six to seven hours up on foot — the 4×4 shortcut was banned for good in July 2026."],
+ ["pac","Pacaya",14.3811,-90.6011,"02 alt","spur","The easy volcano: two hours up to active lava fields, about €32, back by mid-afternoon. Your substitute if Acatenango closes."],
+ ["ati","Lake Atitlán",14.6888639,-91.2686443,"05–07","hub","Four nights. Boats, not roads, are the transport system. San Pedro social, San Marcos quiet, Santa Cruz prettiest."],
+ ["chi","Chichicastenango",14.9427943,-91.111722,"05","spur","Market days are Thursday and Sunday only — the reason the whole trip starts on a Thursday. Hire a local guide."],
+ ["sem","Semuc Champey",15.5337702,-89.9589775,"08–09","hub","Terraced turquoise pools over the Río Cahabón, plus the Kan'ba caves by candlelight. Costs you two very long shuttle days."],
+ ["flo","Flores",16.9181251,-89.8926065,"10–12","hub","Island town on Lake Petén Itzá, walkable end to end in under an hour. Base for Tikal."],
+ ["tik","Tikal",17.2220409,-89.6236995,"11","spur","Gates open at 6 a.m. Go then, hire a guide, and skip the paid sunrise tour — the canopy blocks the view."]
+];
+
+var SV=[
+ ["sv-gua","Guatemala City (GUA)",14.5833,-90.5275,"13","air","Fly in from Flores on the first flight, then straight onto the 1 p.m. Pullman Bus to Santa Ana. You never enter the city properly — airport to Zona 10 terminal and out."],
+ ["sv-sta","Santa Ana",13.9942,-89.5597,"13","hub","Where the coach from Guatemala City drops you, around five hours plus border. El Salvador's second city, and 30 minutes from the crater lake."],
+ ["sv-sal","San Salvador (SAL)",13.4409,-89.0558,"19","air","Day 19: fly back to Guatemala City from here, 52 min. Forty minutes from the surf to the terminal."],
+ ["sv-coa","Lago de Coatepeque",13.8667,-89.55,"13–14","hub","Crater lake at the foot of the volcano you climb tomorrow. Arrive in time to swim before dark."],
+ ["sv-san","Santa Ana volcano",13.85,-89.6294444,"14","spur","Guided ascent is mandatory and costs about €9 with entry. Hard cut-off: no entry after roughly 10:30 a.m. Emerald crater lake at the top."],
+ ["sv-ata","Concepción de Ataco",13.8694082,-89.8493309,"15–16","hub","The Ruta de las Flores: murals, coffee, cool mountain air. Juayúa's food fair up the road runs Saturday and Sunday."],
+ ["sv-zon","El Zonte",13.4975313,-89.4417125,"16–18","hub","Pacific surf, pupusas, hammocks. Mellower than El Tunco next door, and both are 40 minutes from the airport."],
+ ["sv-suc","Suchitoto",13.932763,-89.0251022,"opt","spur","Optional: colonial cobblestones on Lake Suchitlán. Lovely, but it sits east while everything else is west — costs a day of backtracking."]
+];
+
+var BZ=[
+ ["bz-sig","San Ignacio",17.1507869,-89.0749295,"12–14","hub","Three to four hours from Flores across the Benque Viejo border. Suddenly everyone speaks English and prices double."],
+ ["bz-atm","Actun Tunichil Muknal",17.1284677,-88.8511935,"13","spur","Swim into a cave past intact Maya pottery and 1,200-year-old skeletons. No cameras, licensed guides only, numbers capped. Book ahead."],
+ ["bz-xun","Xunantunich",17.0898859,-89.1422331,"14","spur","Hand-cranked ferry across the Mopan, then climb El Castillo and look straight back into Guatemala."],
+ ["bz-bze","Belize City (BZE)",17.5391,-88.3082,"15 / 18","air","Transit point twice: out to the caye on day 17, and back on day 20 to sleep before the morning flight to Guatemala City."],
+ ["bz-cay","Caye Caulker",17.7611578,-88.0277487,"15–18","hub","No cars — golf carts, bicycles, sand streets. Swim at the Split, but stay inside the swim area; the current is real."],
+ ["bz-hol","Hol Chan Marine Reserve",17.862776,-87.9784716,"16","spur","The snorkel that justifies the detour: nurse sharks, rays, turtles, eagle rays, in clear shallow water. €70–90 with the park fee."],
+ ["bz-blu","Blue Hole",17.3158,-87.5347,"17 opt","spur","Optional and expensive: €300–370 for a three-dive day trip, and a long crossing each way. Spectacular, not Belize's best diving."]
+];
+
+/* ---------------- legs ---------------- */
+/* [fromId, toId, mode, label]  mode: road|long|air|boat|spur */
+var L_SHARED=[
+ ["gua","ant","road","Airport transfer, about 1 hour"],
+ ["ant","aca","spur","On foot — the overnight trek"],
+ ["ant","pac","spur","Half-day trip"],
+ ["ant","ati","road","Shuttle, about 3 hours"],
+ ["ati","chi","spur","Day trip, market days only"],
+ ["ati","sem","long","Direct shuttle, 9–10 hours. The worst day of the trip."],
+ ["sem","flo","long","Shuttle, 7–8 hours north"],
+ ["flo","tik","spur","Day trip — be at the gate at six"]
+];
+
+var L_SV=[
+ ["flo","sv-gua","air","Flores–Guatemala City, 50 min, about €95"],
+ ["sv-gua","sv-sta","road","Pullman Bus direct to Santa Ana — 5 h plus the San Cristóbal border, about €42"],
+ ["sv-sta","sv-coa","road","30 minutes down to the crater lake"],
+ ["sv-coa","sv-san","spur","Morning ascent — start early"],
+ ["sv-coa","sv-ata","road","Into the coffee hills"],
+ ["sv-ata","sv-zon","road","Down to the coast, about 2 hours"],
+ ["sv-zon","sv-sal","road","Day 19: 40 minutes back to the airport"],
+ ["sv-sal","gua","air","Fly SAL–GUA, 52 min, about €130 — then a night in Guatemala City"],
+ ["sv-sal","sv-suc","spur","Optional detour, adds a day"]
+];
+
+var L_BZ=[
+ ["flo","bz-sig","road","Shuttle via the Benque Viejo border, 3–4 hours"],
+ ["bz-sig","bz-atm","spur","Full day, 7–8 hours"],
+ ["bz-sig","bz-xun","spur","Half day"],
+ ["bz-sig","bz-bze","road","Bus or shuttle, 2–3 hours"],
+ ["bz-bze","bz-cay","boat","Water taxi, 45–60 min, €22–28 each way"],
+ ["bz-cay","bz-hol","boat","Boat out to the reef cut"],
+ ["bz-cay","bz-blu","boat","Optional — a long ride each way"],
+ ["bz-bze","gua","air","Day 18: Tropic Air to Guatemala City, 1 hour, €230–280 — leaves day 19 as a buffer"]
+];
+
+/* ---------------- map ---------------- */
+var map=L.map("map",{zoomControl:false,scrollWheelZoom:true,attributionControl:true});
+L.control.zoom({position:"bottomright"}).addTo(map);
+
+var carto=L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{
+  maxZoom:18,subdomains:"abcd",
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; &copy; <a href="https://carto.com/attributions">CARTO</a>'
+}).addTo(map);
+var osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+});
+var terrain=L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{
+  maxZoom:18,subdomains:"abcd",
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; &copy; <a href="https://carto.com/attributions">CARTO</a>'
+});
+L.control.layers({"Plain":carto,"Detailed":terrain,"Standard OSM":osm},null,{position:"bottomright"}).addTo(map);
+
+var byId={};
+function index(arr){arr.forEach(function(s){byId[s[0]]=s;});}
+index(SHARED);index(SV);index(BZ);
+
+function popup(s,colour){
+  return '<span class="pt">Day '+s[4]+'</span><span class="pn2" style="color:'+colour+'">'+s[1]+'</span>'+s[6];
+}
+
+function marker(s,cls,colour){
+  var spur=s[5]==="spur", air=s[5]==="air";
+  var size=spur?21:28;
+  var icon=L.divIcon({
+    className:"",
+    html:'<div class="pin '+(cls||"")+(spur?" spur":"")+(air?" air":"")+'">'+(spur?"·":s[4].slice(0,2))+"</div>",
+    iconSize:[size,size],iconAnchor:[size/2,size/2],popupAnchor:[0,-size/2]
+  });
+  return L.marker([s[2],s[3]],{icon:icon,title:s[1],riseOnHover:true,zIndexOffset:spur?0:400})
+          .bindPopup(popup(s,colour||INK),{maxWidth:250,closeButton:true});
+}
+
+var STYLE={
+  road :function(c){return {color:c,weight:3,opacity:.85,lineJoin:"round"};},
+  long :function( ){return {color:SUL,weight:4.5,opacity:.9,lineJoin:"round"};},
+  air  :function(c){return {color:c,weight:2,opacity:.8,dashArray:"2 8",lineCap:"round"};},
+  boat :function(c){return {color:c,weight:2.8,opacity:.9,dashArray:"1 6",lineCap:"round"};},
+  spur :function( ){return {color:SOFT,weight:1.5,opacity:.65,dashArray:"4 4"};}
+};
+
+function build(stops,legs,cls,colour){
+  var g=L.layerGroup();
+  legs.forEach(function(l){
+    var a=byId[l[0]],b=byId[l[1]];
+    if(!a||!b) return;
+    var st=STYLE[l[2]](colour);
+    L.polyline([[a[2],a[3]],[b[2],b[3]]],st)
+      .bindPopup('<span class="pt">'+l[2].replace("long","road · long day")+'</span><span class="pn2" style="color:'+(l[2]==="long"?SUL:colour)+'">'+a[1]+" → "+b[1]+'</span>'+l[3],{maxWidth:250})
+      .addTo(g);
+  });
+  stops.forEach(function(s){ marker(s,cls,colour).addTo(g); });
+  return g;
+}
+
+var gShared=build(SHARED,L_SHARED,"",INK);
+var gSV=build(SV,L_SV,"sv",JADE);
+var gBZ=build(BZ,L_BZ,"bz",LAG);
+
+function bounds(sets){
+  var pts=[];
+  sets.forEach(function(arr){arr.forEach(function(s){pts.push([s[2],s[3]]);});});
+  return L.latLngBounds(pts).pad(.08);
+}
+
+/* ---------------- stop list ---------------- */
+var stopsEl=document.getElementById("stops");
+function row(s,cls){
+  var b=document.createElement("button");
+  b.className="stop "+(cls||"");
+  b.innerHTML='<span class="d">'+s[4]+'</span><span class="n">'+s[1]+
+              (s[5]==="spur"?"<small>day trip</small>":"")+'</span>';
+  b.addEventListener("click",function(){
+    map.flyTo([s[2],s[3]],s[5]==="spur"?11:10,{duration:.9});
+    setTimeout(function(){
+      [gShared,gSV,gBZ].forEach(function(g){
+        g.eachLayer(function(l){ if(l.getLatLng&&l.getLatLng().lat===s[2]&&map.hasLayer(g)) l.openPopup(); });
+      });
+    },950);
+  });
+  return b;
+}
+function head(t){var p=document.createElement("p");p.className="grp";p.textContent=t;return p;}
+
+function renderList(mode){
+  stopsEl.innerHTML="";
+  stopsEl.appendChild(head("Days 1–11 · shared spine"));
+  SHARED.forEach(function(s){stopsEl.appendChild(row(s));});
+  if(mode!=="bz"){
+    stopsEl.appendChild(head("Days 13–19 · El Salvador tail"));
+    SV.forEach(function(s){stopsEl.appendChild(row(s,"sv"));});
+  }
+  if(mode!=="sv"){
+    stopsEl.appendChild(head("Days 12–19 · Belize tail"));
+    BZ.forEach(function(s){stopsEl.appendChild(row(s,"bz"));});
+  }
+}
+
+/* ---------------- toggle ---------------- */
+var btns={both:document.getElementById("b-both"),sv:document.getElementById("b-sv"),bz:document.getElementById("b-bz")};
+function show(mode){
+  [gShared,gSV,gBZ].forEach(function(g){ if(map.hasLayer(g)) map.removeLayer(g); });
+  gShared.addTo(map);
+  var sets=[SHARED];
+  if(mode!=="bz"){ gSV.addTo(map); sets.push(SV); }
+  if(mode!=="sv"){ gBZ.addTo(map); sets.push(BZ); }
+  Object.keys(btns).forEach(function(k){ btns[k].setAttribute("aria-pressed", k===mode?"true":"false"); });
+  renderList(mode);
+  map.fitBounds(bounds(sets),{animate:true,duration:.8});
+}
+Object.keys(btns).forEach(function(k){ btns[k].addEventListener("click",function(){ show(k); }); });
+
+/* ---------------- mobile collapse ---------------- */
+var panel=document.getElementById("panel"), cb=document.getElementById("collapse");
+cb.addEventListener("click",function(){
+  var min=panel.classList.toggle("min");
+  cb.textContent=min?"Show":"Hide";
+  cb.setAttribute("aria-expanded",min?"false":"true");
+});
+
+show("both");
+})();
+</script>
+</body>
+</html>

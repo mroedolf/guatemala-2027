@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guatemala · February 2027 · Trip planning</title>
+<meta name="description" content="Two 19-day itinerary options for Guatemala plus El Salvador or Belize, built around booked flights from Brussels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Karla:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E9EEEC;--card:#F5F9F7;--ink:#101F1D;--soft:#4C5F5A;
+  --jade:#0E5A48;--lagoon:#0A6B78;--sulfur:#8E7409;--line:#C2D0CD;--line-2:#DBE5E2;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Karla",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.62}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px 96px}
+
+.sitenav{display:flex;gap:2px;flex-wrap:wrap;padding:14px 0 0;margin-bottom:34px}
+.sitenav a{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;color:var(--soft);padding:7px 12px;border:1px solid var(--line);
+}
+.sitenav a:hover{background:var(--card);color:var(--ink)}
+.sitenav a[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--jade);margin:22px 0 20px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,7.6vw,76px);line-height:.97;letter-spacing:-.024em;margin:0 0 20px;max-width:14ch}
+h1 em{font-style:italic;font-weight:500;color:var(--jade)}
+.standfirst{font-size:clamp(18px,2.2vw,21px);line-height:1.5;max-width:56ch;color:var(--soft);margin:0 0 40px}
+
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(25px,3.4vw,34px);letter-spacing:-.015em;line-height:1.12;margin:0 0 6px}
+.sub{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--jade);margin:0 0 24px}
+section{margin:0 0 64px}
+p{margin:0 0 16px;max-width:70ch}
+
+/* booked flights */
+.booked{border:1px solid var(--ink);background:var(--card);padding:0;margin:0 0 26px}
+.booked-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:13px 18px;background:var(--ink);color:var(--paper)}
+.booked-head span:first-child{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.booked-head span:last-child{font-family:var(--serif);font-size:16px;font-weight:600}
+.leg{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:14px 18px;border-bottom:1px solid var(--line-2)}
+.leg:last-child{border-bottom:none}
+.leg b{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:-.01em}
+.leg .t{font-family:var(--mono);font-size:14px;white-space:nowrap}
+.leg .m{grid-column:1/-1;font-size:14px;color:var(--soft);line-height:1.45}
+
+/* option cards */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 24px}
+.opt{border:1px solid var(--line);background:var(--card);padding:22px 22px 24px;display:flex;flex-direction:column}
+.opt.sv{border-top:4px solid var(--jade)}
+.opt.bz{border-top:4px solid var(--lagoon)}
+.opt .tagline{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
+.opt h3{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.018em;line-height:1.08;margin:0 0 4px}
+.opt.sv h3{color:var(--jade)}
+.opt.bz h3{color:var(--lagoon)}
+.opt .price{font-family:var(--mono);font-size:13px;color:var(--soft);margin:0 0 14px}
+.opt ul{margin:0 0 20px;padding-left:18px;font-size:15px;line-height:1.5}
+.opt li{margin-bottom:7px}
+.opt .go{margin-top:auto;display:inline-block;text-decoration:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;border:1px solid currentColor;align-self:flex-start}
+.opt.sv .go{color:var(--jade)}
+.opt.bz .go{color:var(--lagoon)}
+.opt .go:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.maplink{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--card);padding:20px 22px;margin:0 0 24px}
+.maplink:hover{border-color:var(--ink)}
+.maplink strong{font-family:var(--serif);font-size:22px;font-weight:600;display:block;margin-bottom:4px;letter-spacing:-.014em}
+.maplink span{font-size:15px;color:var(--soft)}
+
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px;border:1px solid var(--line)}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-2);vertical align:top}
+thead th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);background:var(--ink);border-bottom:none;font-weight:500}
+tbody tr:last-child td{border-bottom:none}
+.tw{overflow-x:auto;margin:0 0 20px}
+
+.note{border-left:3px solid var(--jade);padding:2px 0 2px 18px;margin:26px 0}
+.note.warn{border-left-color:var(--sulfur)}
+.note p{margin:0 0 8px}
+.note p:last-child{margin:0}
+.note strong{font-family:var(--serif);font-size:17px}
+
+ul.check{margin:0 0 18px;padding-left:20px;max-width:70ch}
+ul.check li{margin-bottom:7px}
+
+footer{border-top:1px solid var(--ink);padding-top:22px;font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--soft)}
+footer p{max-width:none}
+
+@media(max-width:680px){
+  body{font-size:16px}
+  .wrap{padding:0 18px 64px}
+  .opts{grid-template-columns:1fr}
+}
+@media print{body{background:#fff}.sitenav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="sitenav">
+  <a href="./" aria-current="page">Overview</a>
+  <a href="el-salvador.html">El Salvador</a>
+  <a href="belize.html">Belize</a>
+  <a href="map.html">Map</a>
+</nav>
+
+<p class="eyebrow">Brussels → Guatemala City · 30 January – 19 February 2027</p>
+<h1>Nineteen days, <em>two ways</em></h1>
+<p class="standfirst">The flights are booked. What's still open is which second country to add — a Pacific crater lake and surf coast, or the world's second-largest barrier reef. Both plans share the same first eleven days.</p>
+
+<section>
+  <h2>The flights</h2>
+  <p class="sub">Booked — everything else hangs off these times</p>
+
+  <div class="booked">
+    <div class="booked-head"><span>Air Canada via Montreal · Economy Standard</span><span>€865 pp</span></div>
+    <div class="leg">
+      <b>Brussels → Guatemala City</b><span class="t">Sat 30 Jan · 10:00 → 22:00</span>
+      <span class="m">19 h total, one stop in Montreal (5 h 25 m). Late arrival — pre-book a private transfer to Antigua.</span>
+    </div>
+    <div class="leg">
+      <b>Guatemala City → Brussels</b><span class="t">Fri 19 Feb · 10:30 → 07:50 <span style="opacity:.6">+1</span></span>
+      <span class="m">14 h 20 m, one stop in Montreal (2 h 05 m). Airport by 07:30, so the last night is a Guatemala City night.</span>
+    </div>
+    <div class="leg">
+      <b>Included</b><span class="t">1 × 23 kg checked bag each way</span>
+      <span class="m">Changes for a fee; cancellation converts to travel credit for a fee. A Canadian eTA is required in both directions — CAD $7, official Canada.ca portal, minutes to approve.</span>
+    </div>
+  </div>
+
+  <p>That gives <strong>19 usable days and 20 nights</strong>. Sunday 31 January is day one; Thursday 18 February is day nineteen. The arrival evening and departure morning are write-offs.</p>
+</section>
+
+<section>
+  <h2>Pick a second country</h2>
+  <p class="sub">Days 1–11 are identical · the split comes on day 12</p>
+
+  <div class="opts">
+    <div class="opt sv">
+      <p class="tagline">Option A</p>
+      <h3>El Salvador</h3>
+      <p class="price">≈ €3,400 pp · mid-range</p>
+      <ul>
+        <li>Santa Ana volcano and its emerald crater lake</li>
+        <li>Ruta de las Flores — coffee towns, murals, a weekend food fair</li>
+        <li>Pacific surf at El Zonte, and pupusas</li>
+        <li>Cheaper return leg: a 52-minute flight back to Guatemala City</li>
+      </ul>
+      <a class="go" href="el-salvador.html">Open dossier 01</a>
+    </div>
+    <div class="opt bz">
+      <p class="tagline">Option B</p>
+      <h3>Belize</h3>
+      <p class="price">≈ €3,870 pp · mid-range</p>
+      <ul>
+        <li>Hol Chan reef — nurse sharks, rays, turtles, in clear shallow water</li>
+        <li>Actun Tunichil Muknal: swim into a cave past 1,200-year-old skeletons</li>
+        <li>Caye Caulker — no cars, sand streets, golf carts</li>
+        <li>Easier border, and a real buffer day before the flight home</li>
+      </ul>
+      <a class="go" href="belize.html">Open dossier 02</a>
+    </div>
+  </div>
+
+  <a class="maplink" href="map.html">
+    <strong>Route map →</strong>
+    <span>Both plans on one interactive map: a shared Guatemalan spine with two tails. Line styles show road, flight, boat — and the two brutal shuttle days in ochre.</span>
+  </a>
+</section>
+
+<section>
+  <h2>How they differ</h2>
+  <p class="sub">The honest comparison</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>&nbsp;</th><th>El Salvador</th><th>Belize</th></tr></thead>
+    <tbody>
+      <tr><td>Mid-range cost</td><td>≈ €3,400</td><td>≈ €3,870</td></tr>
+      <tr><td>Getting there from Flores</td><td>Flight + 5 h coach</td><td>One 3–4 h shuttle</td></tr>
+      <tr><td>Getting back to Guatemala City</td><td>52 min flight, ≈ €130</td><td>1 h flight, €230–280</td></tr>
+      <tr><td>Buffer before the flight home</td><td>None — day 19 is the return leg</td><td>Yes, a full spare day</td></tr>
+      <tr><td>Language on arrival</td><td>Spanish</td><td>English</td></tr>
+      <tr><td>The draw</td><td>Volcanoes and surf, uncrowded and cheap</td><td>The reef and the cave — both singular</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note">
+    <p><strong>Where it stands.</strong> Belize's old weakness — an awkward flight home — mostly disappeared once the ticket became a Guatemala City return, because both plans now need a leg back. Belize's costs more but happens a day earlier, which buys a buffer the El Salvador plan doesn't have. So the decision is now mostly about content: reef, or surf.</p>
+  </div>
+
+  <div class="note warn">
+    <p><strong>One open question in the Belize version.</strong> As written it keeps Semuc Champey, which costs two nine-hour shuttle days and leaves only about two and a half days on the reef. Dropping it and flying Guatemala City–Flores instead buys five nights on Caye Caulker and removes the trip's only brutal stretch. At 19 days that's probably the right call.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Still to book</h2>
+  <p class="sub">Common to both plans</p>
+  <ul class="check">
+    <li><strong>Canadian eTA</strong> — CAD $7, official portal, do it now rather than the night before</li>
+    <li><strong>Night transfer to Antigua</strong> for 30 January, pre-booked, €45–80</li>
+    <li>Antigua for the nights of 30 and 31 January</li>
+    <li><strong>The Acatenango overnight trek</strong> — with an operator that reschedules rather than refunds</li>
+    <li>Lake Atitlán, and Flores for the Tikal nights</li>
+    <li>The final Guatemala City hotel for 18 February</li>
+    <li>Travel insurance that names volcanic activity explicitly — some policies treat Fuego as a known, pre-existing condition</li>
+  </ul>
+  <p>Country-specific bookings are listed in each dossier. The one thing most likely to sell out in February is Caye Caulker accommodation, if you go that way.</p>
+</section>
+
+<footer>
+  <p>Flight details are as booked. All other prices are benchmarks gathered in August 2026 from airline and operator listings — not quotes. Park fees, tour prices and volcano access all move, so verify before booking.</p>
+  <p style="margin-top:12px">Map tiles © OpenStreetMap contributors and CARTO. Photographs via Google Maps contributors, credited on each dossier; they are loaded from Google's servers and may not display indefinitely.</p>
+</footer>
+
+</div>
+</body>
+</html>
