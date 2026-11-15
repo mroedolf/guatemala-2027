@@ -1,8 +1,9 @@
 # Guatemala · February 2027
 
 Trip planning for a 19-day trip from Brussels, 30 January – 19 February 2027.
-A circular route: the Guatemalan highlands, Tikal, Belize's barrier reef, then home
-through Guatemala's Caribbean coast and the Río Dulce gorge. No road travelled twice.
+Antigua and Acatenango, Lake Atitlán, Semuc Champey, a night inside Tikal, San Ignacio
+and the ATM cave, three nights on Caye Caulker, a night in Flores, then a flight to
+Guatemala City and three nights surfing at El Paredón.
 
 **Live site:** `https://mroedolf.github.io/guatemala-2027/`
 
@@ -11,8 +12,8 @@ through Guatemala's Caribbean coast and the Río Dulce gorge. No road travelled 
 | File | What it is |
 |---|---|
 | `index.html` | Overview — the flights, the decision, and what to do next |
-| `plan.html` | **The plan** — the circle, day by day, with costs and health prep |
-| `map.html` | Interactive route map (Leaflet) — the circular route |
+| `plan.html` | **The plan** — the route, day by day, with costs and health prep |
+| `map.html` | Interactive route map (Leaflet) — the whole route |
 
 Static HTML, no build step. Open any file locally in a browser and it works.
 

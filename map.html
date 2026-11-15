@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Route map · Guatemala + Belize · the circle · 30 Jan – 19 Feb 2027</title>
+<title>Route map · Guatemala + Belize · 30 Jan – 19 Feb 2027</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,14 +104,14 @@ html,body{margin:0;height:100%;font-family:var(--sans);color:var(--ink);backgrou
 </head>
 <body>
 
-<div id="map" role="application" aria-label="Interactive map of the circular Guatemala and Belize route"></div>
+<div id="map" role="application" aria-label="Interactive map of the Guatemala and Belize route"></div>
 
 <div class="panel" id="panel">
   <button class="collapse" id="collapse" aria-expanded="true">Hide</button>
   <div class="phead">
     <p class="eyebrow">19 days · 30 Jan – 19 Feb 2027 · booked</p>
-    <h1>One circle</h1>
-    <p>Anticlockwise from Guatemala City. Flores is the hinge — you fly in on day 8 and out on day 18.</p>
+    <h1>One loop, ending on the beach</h1>
+    <p>Highlands, Semuc Champey, a night inside Tikal on the way into Belize, the ATM cave and the reef, then a night in Flores before the flight, and three nights surfing on the Pacific. Thick lines are the three long shuttle days.</p>
   </div>
 
   <div class="legend">
@@ -139,22 +139,23 @@ var INK="#13231F", JADE="#0E5A48", LAG="#0A6B78", SUL="#8E7409", SOFT="#4E605A";
 /* ---------------- stops ---------------- */
 /* [id, name, lat, lng, day label, kind, blurb]  kind: hub|air|spur */
 var STOPS=[
- ["gua","Guatemala City (GUA)",14.5833,-90.5275,"00–01 / 08 / 18–20","air","Start and finish. Land 22:00 on day 0 and sleep 20 minutes away; Zona 1 on Sunday morning before Antigua. Back here on day 18, with a free Thursday for the Popol Vuh and Ixchel museums before the 10:30 flight home."],
- ["ant","Antigua",14.5572969,-90.7332233,"01–04","hub","Colonial base camp at 1,530 m. Four nights, and the launchpad for Acatenango."],
- ["aca","Acatenango base camp",14.5008,-90.8759,"03–04","spur","Overnight trek to 3,500 m with Fuego erupting through the night. Six to seven hours up on foot."],
+ ["gua","Guatemala City (GUA)",14.5833,-90.5275,"00 / 17","air","The airport, and never a night: land at 22:00 on day 0 and go straight to Antigua; fly in from Flores on day 17 and drive on to the coast. On day 20 you fly home from here."],
+ ["ant","Antigua",14.5572969,-90.7332233,"00–05","hub","Colonial base camp at 1,530 m. Four nights in one hotel: two easy days before Acatenango, a recovery night after."],
+ ["aca","Acatenango base camp",14.5008,-90.8759,"03–04","spur","Overnight trek to about 3,600 m with Fuego erupting through the night. Summit at 3,976 m for sunrise."],
  ["pac","Pacaya",14.3811,-90.6011,"02 alt","spur","The easy volcano: two hours to active lava fields, about €32."],
- ["chi","Chichicastenango",14.9427943,-91.111722,"05","spur","Market days are Thursday and Sunday only. One shuttle does the market and the onward leg to the lake."],
- ["ati","Lake Atitlán",14.6888639,-91.2686443,"05–07","hub","Three nights. Boats, not roads, are the transport system. Your last cool air for ten days."],
- ["flo","Flores",16.9181251,-89.8926065,"08–09 / 18","hub","The hinge of the circle: fly in on day 8, come back overland on day 18 and fly out. Island town on Lake Petén Itzá."],
- ["tik","Tikal",17.2220409,-89.6236995,"09","spur","Gates open at 6 a.m. Go then, hire a guide, skip the paid sunrise tour."],
- ["rio","Río Dulce",15.6616,-88.9958,"10","spur","Swap the bus for a lancha here and run the gorge — two hours between limestone walls hung with jungle, past the Castillo de San Felipe."],
- ["liv","Livingston",15.8278,-88.7508,"10–11","hub","Guatemala, but no road reaches it. Garífuna, Caribbean, drum-driven. Eat tapado before the boat."],
- ["png","Punta Gorda",16.0989,-88.8094,"11–12","hub","The least-visited corner of Belize. Garífuna, Kriol, Maya and East Indian, about 5,000 people."],
- ["bze","Belize City",17.5391,-88.3082,"12 / 16","air","Transit twice: out to the caye on day 12, back inland on day 16."],
- ["cay","Caye Caulker",17.7611578,-88.0277487,"12–15","hub","Four nights. No cars — golf carts, bicycles, sand streets. The Split current is a real one."],
- ["hol","Hol Chan Marine Reserve",17.862776,-87.9784716,"13","spur","Nurse sharks, rays, turtles and eagle rays in clear shallow water. €70–90 with the park fee."],
- ["sig","San Ignacio",17.1507869,-89.0749295,"16–17","hub","Belize's adventure hub. Two nights — enough for the ATM cave and Cahal Pech, not Xunantunich too."],
- ["atm","Actun Tunichil Muknal",17.1284677,-88.8511935,"17","spur","Swim into a cave past intact Maya pottery and 1,200-year-old skeletons. No cameras, licensed guides only."]
+ ["chi","Chichicastenango",14.9427943,-91.111722,"05","spur","Thursday market on the way to the lake. One shuttle does the market and the onward leg."],
+ ["ati","Lake Atitlán",14.6888639,-91.2686443,"05–08","hub","Three nights. Boats, not roads, are the transport system. Your last cool air."],
+ ["lan","Lanquín",15.5767,-89.9806,"08–10","hub","Two nights, between the two longest rides. Riverside lodges in the Alta Verapaz hills."],
+ ["sem","Semuc Champey",15.5333,-89.9575,"09","spur","Turquoise pools on a limestone bridge over the Cahabón. The mirador, a swim, the K'an Ba cave by candlelight, tubing."],
+ ["tik","Tikal",17.2220409,-89.6236995,"10–11","hub","One night inside the park, a lodge ten minutes from the ruins. Sunset if you arrive in time, the sunrise entry with a guide, then on to the Belize border."],
+ ["sig","San Ignacio",17.1507869,-89.0749295,"11–13","hub","Two nights in Belize's adventure hub, straight from Tikal. The ATM cave, and Xunantunich on the way out."],
+ ["atm","Actun Tunichil Muknal",17.1284677,-88.8511935,"12","spur","Swim into a cave past intact Maya pottery and 1,200-year-old skeletons. No cameras, licensed guides only."],
+ ["xun","Xunantunich",17.0893,-89.1414,"13","spur","Hand-cranked ferry across the river, then El Castillo and a view into Guatemala. Early on day 13, before the coast."],
+ ["bze","Belize City",17.5391,-88.3082,"13 / 16","air","Transit twice: onto the water taxi on day 13, off it and west to Flores on day 16."],
+ ["cay","Caye Caulker",17.7611578,-88.0277487,"13–16","hub","Three nights. No cars — golf carts, bicycles, sand streets. The Split current is a real one."],
+ ["hol","Hol Chan Marine Reserve",17.862776,-87.9784716,"14","spur","Nurse sharks, rays, turtles and eagle rays in clear shallow water. €70–90 with the park fee."],
+ ["flo","Flores",16.9181251,-89.8926065,"16–17","hub","One night on the island after the ride back from Belize, then a mid-morning flight to Guatemala City."],
+ ["par","El Paredón",13.9195,-91.0745,"17–20","hub","Three nights to finish. Guatemala's surf village: black sand, beach breaks, beginner lessons at low tide. 2.5–3 hours to the airport, so you leave at 04:30 on the last morning."]
 ];
 
 
@@ -162,23 +163,23 @@ var STOPS=[
 /* ---------------- legs ---------------- */
 /* [fromId, toId, mode, label]  mode: road|long|air|boat|spur */
 var LEGS=[
- ["gua","ant","road","Day 1 afternoon: shuttle to Antigua, about 1 hour"],
+ ["gua","ant","road","Day 0, 22:00: private transfer straight to Antigua, about 1 hour"],
  ["ant","aca","spur","On foot — the overnight trek"],
  ["ant","pac","spur","Half-day trip"],
- ["ant","chi","road","07:00 shuttle to the market, Thursdays and Sundays only"],
+ ["ant","chi","road","Day 5: 07:00 shuttle to the market, Thursdays and Sundays only"],
  ["chi","ati","road","Same shuttle continues to Panajachel at 14:00"],
- ["ati","gua","road","Day 8: early shuttle to Guatemala City airport, about 3 hours"],
- ["gua","flo","air","Fly GUA–FRS, 50 min, about €95 — in on day 8, out on day 18"],
- ["flo","tik","spur","Day trip — be at the gate at six"],
- ["flo","rio","road","Day 10: bus south, 4–5 hours through lowland cattle country"],
- ["rio","liv","boat","Lancha down the gorge, 2 hours. The best journey in Guatemala"],
- ["liv","png","boat","11:00 Mon–Fri, 90 min across the Bay of Honduras. US$60"],
- ["png","bze","air","Tropic Air up the coast, about 1 hour, against 6–8 hours of southern highway"],
+ ["ati","lan","long","Day 8: shared shuttle via Guatemala City / Cobán, 9.5–12 hours. The longest day"],
+ ["lan","sem","spur","Day trip by 4×4 pickup"],
+ ["lan","tik","long","Day 10: shuttle to Flores or the Ixlú junction, then on to the park, 9–10 hours"],
+ ["tik","sig","road","Day 11: private transfer to the Melchor de Mencos border, then taxi, about 2.5 hours"],
+ ["sig","atm","spur","Full day, 7–8 hours"],
+ ["sig","xun","spur","20 minutes, then the hand-cranked ferry"],
+ ["sig","bze","road","Day 13: shuttle or bus to the water taxi, about 2 hours"],
  ["bze","cay","boat","Water taxi, 45–60 min, €22–28 each way"],
  ["cay","hol","spur","Boat out to the reef cut"],
- ["bze","sig","road","Day 16: bus inland, 2–3 hours"],
- ["sig","atm","spur","Full day, 7–8 hours"],
- ["sig","flo","road","Day 18: shuttle west across the Benque Viejo border, 3–4 hours"]
+ ["bze","flo","long","Day 16: water taxi, then shuttle west across the border, 8–10 hours. BZ$40 exit fee"],
+ ["flo","gua","air","Day 17: mid-morning flight Flores → Guatemala City, 1 hour. TAG or Avianca"],
+ ["gua","par","road","Day 17: private transfer to the coast, 2.5–3 hours. Back the same way at 04:30 on day 20"]
 ];
 
 
@@ -303,7 +304,7 @@ function head(t){var p=document.createElement("p");p.className="grp";p.textConte
 
 function renderList(){
   stopsEl.innerHTML="";
-  stopsEl.appendChild(head("The circle · days 0–20"));
+  stopsEl.appendChild(head("The route · days 0–20"));
   STOPS.forEach(function(s){stopsEl.appendChild(row(s,"bz"));});
 }
 
