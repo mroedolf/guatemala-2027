@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Route map · Guatemala + El Salvador / Belize · 30 Jan – 19 Feb 2027</title>
+<title>Route map · Guatemala + Belize · the circle · 30 Jan – 19 Feb 2027</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,6 +64,7 @@ html,body{margin:0;height:100%;font-family:var(--sans);color:var(--ink);backgrou
 .stop.sv .n{color:var(--jade)}
 .stop.bz .n{color:var(--lagoon)}
 
+.tilewarn{display:none;padding:9px 18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;line-height:1.5;color:var(--sulfur)}
 .pfoot{padding:10px 18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9.5px;line-height:1.5;color:var(--soft)}
 .collapse{display:none}
 
@@ -103,25 +104,19 @@ html,body{margin:0;height:100%;font-family:var(--sans);color:var(--ink);backgrou
 </head>
 <body>
 
-<div id="map" role="application" aria-label="Interactive route map of the Guatemala trip with El Salvador and Belize variants"></div>
+<div id="map" role="application" aria-label="Interactive map of the circular Guatemala and Belize route"></div>
 
 <div class="panel" id="panel">
   <button class="collapse" id="collapse" aria-expanded="true">Hide</button>
   <div class="phead">
-    <p class="eyebrow">19 days · 30 Jan – 19 Feb 2027</p>
-    <h1>Two tails, one spine</h1>
-    <p>Days 1–11 are identical in both plans. Pick a tail to see where they part company.</p>
-  </div>
-
-  <div class="toggle" role="group" aria-label="Choose which route to display">
-    <button id="b-both" aria-pressed="true">Both</button>
-    <button id="b-sv" aria-pressed="false">El Salvador</button>
-    <button id="b-bz" aria-pressed="false">Belize</button>
+    <p class="eyebrow">19 days · 30 Jan – 19 Feb 2027 · booked</p>
+    <h1>One circle</h1>
+    <p>Anticlockwise from Guatemala City. Flores is the hinge — you fly in on day 8 and out on day 18.</p>
   </div>
 
   <div class="legend">
     <div class="lrow"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" stroke="#13231F" stroke-width="3"/></svg> Road — shuttle or bus</div>
-    <div class="lrow"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" stroke="#8E7409" stroke-width="4"/></svg> The two brutal shuttle days (8–10 h)</div>
+    <div class="lrow"><svg width="30" height="12"><line x1="0" y1="6" x2="30" y2="6" stroke="#4E605A" stroke-width="1.5" stroke-dasharray="4 4"/></svg> Day trip out and back</div>
     <div class="lrow"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" stroke="#13231F" stroke-width="2" stroke-dasharray="2 7"/></svg> Flight</div>
     <div class="lrow"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" stroke="#0A6B78" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round"/></svg> Boat</div>
     <div class="lrow"><svg width="30" height="12"><line x1="0" y1="6" x2="30" y2="6" stroke="#4E605A" stroke-width="1.5" stroke-dasharray="4 4"/></svg> Day trip out and back</div>
@@ -130,7 +125,8 @@ html,body{margin:0;height:100%;font-family:var(--sans);color:var(--ink);backgrou
 
   <div class="stops" id="stops"></div>
 
-  <div class="pfoot">Click any stop to fly to it. Numbers are day numbers.<br><a href="./" style="color:var(--jade)">Overview</a> · <a href="el-salvador.html" style="color:var(--jade)">El Salvador</a> · <a href="belize.html" style="color:var(--jade)">Belize</a></div>
+  <div class="tilewarn" id="tilewarn"></div>
+  <div class="pfoot">Click any stop to fly to it. Numbers are day numbers.<br><a href="./" style="color:var(--jade)">Overview</a> · <a href="plan.html" style="color:var(--jade)">The plan</a></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -142,95 +138,103 @@ var INK="#13231F", JADE="#0E5A48", LAG="#0A6B78", SUL="#8E7409", SOFT="#4E605A";
 
 /* ---------------- stops ---------------- */
 /* [id, name, lat, lng, day label, kind, blurb]  kind: hub|air|spur */
-var SHARED=[
- ["gua","Guatemala City (GUA)",14.5833,-90.5275,"00 / 20","air","Land mid-afternoon off the Iberia nonstop from Madrid. Shuttle straight out — you don't need to stay here."],
- ["ant","Antigua",14.5572969,-90.7332233,"01–04","hub","Colonial base camp at 1,530 m. Cobbles, ruined convents, coffee fincas in harvest, and the launchpad for Acatenango."],
- ["aca","Acatenango base camp",14.5008,-90.8759,"03–04","spur","Overnight trek to 3,500 m with Fuego erupting through the night. Six to seven hours up on foot — the 4×4 shortcut was banned for good in July 2026."],
- ["pac","Pacaya",14.3811,-90.6011,"02 alt","spur","The easy volcano: two hours up to active lava fields, about €32, back by mid-afternoon. Your substitute if Acatenango closes."],
- ["ati","Lake Atitlán",14.6888639,-91.2686443,"05–07","hub","Four nights. Boats, not roads, are the transport system. San Pedro social, San Marcos quiet, Santa Cruz prettiest."],
- ["chi","Chichicastenango",14.9427943,-91.111722,"05","spur","Market days are Thursday and Sunday only — the reason the whole trip starts on a Thursday. Hire a local guide."],
- ["sem","Semuc Champey",15.5337702,-89.9589775,"08–09","hub","Terraced turquoise pools over the Río Cahabón, plus the Kan'ba caves by candlelight. Costs you two very long shuttle days."],
- ["flo","Flores",16.9181251,-89.8926065,"10–12","hub","Island town on Lake Petén Itzá, walkable end to end in under an hour. Base for Tikal."],
- ["tik","Tikal",17.2220409,-89.6236995,"11","spur","Gates open at 6 a.m. Go then, hire a guide, and skip the paid sunrise tour — the canopy blocks the view."]
+var STOPS=[
+ ["gua","Guatemala City (GUA)",14.5833,-90.5275,"00–01 / 08 / 18–20","air","Start and finish. Land 22:00 on day 0 and sleep 20 minutes away; Zona 1 on Sunday morning before Antigua. Back here on day 18, with a free Thursday for the Popol Vuh and Ixchel museums before the 10:30 flight home."],
+ ["ant","Antigua",14.5572969,-90.7332233,"01–04","hub","Colonial base camp at 1,530 m. Four nights, and the launchpad for Acatenango."],
+ ["aca","Acatenango base camp",14.5008,-90.8759,"03–04","spur","Overnight trek to 3,500 m with Fuego erupting through the night. Six to seven hours up on foot."],
+ ["pac","Pacaya",14.3811,-90.6011,"02 alt","spur","The easy volcano: two hours to active lava fields, about €32."],
+ ["chi","Chichicastenango",14.9427943,-91.111722,"05","spur","Market days are Thursday and Sunday only. One shuttle does the market and the onward leg to the lake."],
+ ["ati","Lake Atitlán",14.6888639,-91.2686443,"05–07","hub","Three nights. Boats, not roads, are the transport system. Your last cool air for ten days."],
+ ["flo","Flores",16.9181251,-89.8926065,"08–09 / 18","hub","The hinge of the circle: fly in on day 8, come back overland on day 18 and fly out. Island town on Lake Petén Itzá."],
+ ["tik","Tikal",17.2220409,-89.6236995,"09","spur","Gates open at 6 a.m. Go then, hire a guide, skip the paid sunrise tour."],
+ ["rio","Río Dulce",15.6616,-88.9958,"10","spur","Swap the bus for a lancha here and run the gorge — two hours between limestone walls hung with jungle, past the Castillo de San Felipe."],
+ ["liv","Livingston",15.8278,-88.7508,"10–11","hub","Guatemala, but no road reaches it. Garífuna, Caribbean, drum-driven. Eat tapado before the boat."],
+ ["png","Punta Gorda",16.0989,-88.8094,"11–12","hub","The least-visited corner of Belize. Garífuna, Kriol, Maya and East Indian, about 5,000 people."],
+ ["bze","Belize City",17.5391,-88.3082,"12 / 16","air","Transit twice: out to the caye on day 12, back inland on day 16."],
+ ["cay","Caye Caulker",17.7611578,-88.0277487,"12–15","hub","Four nights. No cars — golf carts, bicycles, sand streets. The Split current is a real one."],
+ ["hol","Hol Chan Marine Reserve",17.862776,-87.9784716,"13","spur","Nurse sharks, rays, turtles and eagle rays in clear shallow water. €70–90 with the park fee."],
+ ["sig","San Ignacio",17.1507869,-89.0749295,"16–17","hub","Belize's adventure hub. Two nights — enough for the ATM cave and Cahal Pech, not Xunantunich too."],
+ ["atm","Actun Tunichil Muknal",17.1284677,-88.8511935,"17","spur","Swim into a cave past intact Maya pottery and 1,200-year-old skeletons. No cameras, licensed guides only."]
 ];
 
-var SV=[
- ["sv-gua","Guatemala City (GUA)",14.5833,-90.5275,"13","air","Fly in from Flores on the first flight, then straight onto the 1 p.m. Pullman Bus to Santa Ana. You never enter the city properly — airport to Zona 10 terminal and out."],
- ["sv-sta","Santa Ana",13.9942,-89.5597,"13","hub","Where the coach from Guatemala City drops you, around five hours plus border. El Salvador's second city, and 30 minutes from the crater lake."],
- ["sv-sal","San Salvador (SAL)",13.4409,-89.0558,"19","air","Day 19: fly back to Guatemala City from here, 52 min. Forty minutes from the surf to the terminal."],
- ["sv-coa","Lago de Coatepeque",13.8667,-89.55,"13–14","hub","Crater lake at the foot of the volcano you climb tomorrow. Arrive in time to swim before dark."],
- ["sv-san","Santa Ana volcano",13.85,-89.6294444,"14","spur","Guided ascent is mandatory and costs about €9 with entry. Hard cut-off: no entry after roughly 10:30 a.m. Emerald crater lake at the top."],
- ["sv-ata","Concepción de Ataco",13.8694082,-89.8493309,"15–16","hub","The Ruta de las Flores: murals, coffee, cool mountain air. Juayúa's food fair up the road runs Saturday and Sunday."],
- ["sv-zon","El Zonte",13.4975313,-89.4417125,"16–18","hub","Pacific surf, pupusas, hammocks. Mellower than El Tunco next door, and both are 40 minutes from the airport."],
- ["sv-suc","Suchitoto",13.932763,-89.0251022,"opt","spur","Optional: colonial cobblestones on Lake Suchitlán. Lovely, but it sits east while everything else is west — costs a day of backtracking."]
-];
 
-var BZ=[
- ["bz-sig","San Ignacio",17.1507869,-89.0749295,"12–14","hub","Three to four hours from Flores across the Benque Viejo border. Suddenly everyone speaks English and prices double."],
- ["bz-atm","Actun Tunichil Muknal",17.1284677,-88.8511935,"13","spur","Swim into a cave past intact Maya pottery and 1,200-year-old skeletons. No cameras, licensed guides only, numbers capped. Book ahead."],
- ["bz-xun","Xunantunich",17.0898859,-89.1422331,"14","spur","Hand-cranked ferry across the Mopan, then climb El Castillo and look straight back into Guatemala."],
- ["bz-bze","Belize City (BZE)",17.5391,-88.3082,"15 / 18","air","Transit point twice: out to the caye on day 17, and back on day 20 to sleep before the morning flight to Guatemala City."],
- ["bz-cay","Caye Caulker",17.7611578,-88.0277487,"15–18","hub","No cars — golf carts, bicycles, sand streets. Swim at the Split, but stay inside the swim area; the current is real."],
- ["bz-hol","Hol Chan Marine Reserve",17.862776,-87.9784716,"16","spur","The snorkel that justifies the detour: nurse sharks, rays, turtles, eagle rays, in clear shallow water. €70–90 with the park fee."],
- ["bz-blu","Blue Hole",17.3158,-87.5347,"17 opt","spur","Optional and expensive: €300–370 for a three-dive day trip, and a long crossing each way. Spectacular, not Belize's best diving."]
-];
 
 /* ---------------- legs ---------------- */
 /* [fromId, toId, mode, label]  mode: road|long|air|boat|spur */
-var L_SHARED=[
- ["gua","ant","road","Airport transfer, about 1 hour"],
+var LEGS=[
+ ["gua","ant","road","Day 1 afternoon: shuttle to Antigua, about 1 hour"],
  ["ant","aca","spur","On foot — the overnight trek"],
  ["ant","pac","spur","Half-day trip"],
- ["ant","ati","road","Shuttle, about 3 hours"],
- ["ati","chi","spur","Day trip, market days only"],
- ["ati","sem","long","Direct shuttle, 9–10 hours. The worst day of the trip."],
- ["sem","flo","long","Shuttle, 7–8 hours north"],
- ["flo","tik","spur","Day trip — be at the gate at six"]
+ ["ant","chi","road","07:00 shuttle to the market, Thursdays and Sundays only"],
+ ["chi","ati","road","Same shuttle continues to Panajachel at 14:00"],
+ ["ati","gua","road","Day 8: early shuttle to Guatemala City airport, about 3 hours"],
+ ["gua","flo","air","Fly GUA–FRS, 50 min, about €95 — in on day 8, out on day 18"],
+ ["flo","tik","spur","Day trip — be at the gate at six"],
+ ["flo","rio","road","Day 10: bus south, 4–5 hours through lowland cattle country"],
+ ["rio","liv","boat","Lancha down the gorge, 2 hours. The best journey in Guatemala"],
+ ["liv","png","boat","11:00 Mon–Fri, 90 min across the Bay of Honduras. US$60"],
+ ["png","bze","air","Tropic Air up the coast, about 1 hour, against 6–8 hours of southern highway"],
+ ["bze","cay","boat","Water taxi, 45–60 min, €22–28 each way"],
+ ["cay","hol","spur","Boat out to the reef cut"],
+ ["bze","sig","road","Day 16: bus inland, 2–3 hours"],
+ ["sig","atm","spur","Full day, 7–8 hours"],
+ ["sig","flo","road","Day 18: shuttle west across the Benque Viejo border, 3–4 hours"]
 ];
 
-var L_SV=[
- ["flo","sv-gua","air","Flores–Guatemala City, 50 min, about €95"],
- ["sv-gua","sv-sta","road","Pullman Bus direct to Santa Ana — 5 h plus the San Cristóbal border, about €42"],
- ["sv-sta","sv-coa","road","30 minutes down to the crater lake"],
- ["sv-coa","sv-san","spur","Morning ascent — start early"],
- ["sv-coa","sv-ata","road","Into the coffee hills"],
- ["sv-ata","sv-zon","road","Down to the coast, about 2 hours"],
- ["sv-zon","sv-sal","road","Day 19: 40 minutes back to the airport"],
- ["sv-sal","gua","air","Fly SAL–GUA, 52 min, about €130 — then a night in Guatemala City"],
- ["sv-sal","sv-suc","spur","Optional detour, adds a day"]
-];
 
-var L_BZ=[
- ["flo","bz-sig","road","Shuttle via the Benque Viejo border, 3–4 hours"],
- ["bz-sig","bz-atm","spur","Full day, 7–8 hours"],
- ["bz-sig","bz-xun","spur","Half day"],
- ["bz-sig","bz-bze","road","Bus or shuttle, 2–3 hours"],
- ["bz-bze","bz-cay","boat","Water taxi, 45–60 min, €22–28 each way"],
- ["bz-cay","bz-hol","boat","Boat out to the reef cut"],
- ["bz-cay","bz-blu","boat","Optional — a long ride each way"],
- ["bz-bze","gua","air","Day 18: Tropic Air to Guatemala City, 1 hour, €230–280 — leaves day 19 as a buffer"]
-];
 
 /* ---------------- map ---------------- */
 var map=L.map("map",{zoomControl:false,scrollWheelZoom:true,attributionControl:true});
 L.control.zoom({position:"bottomright"}).addTo(map);
 
-var carto=L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{
-  maxZoom:18,subdomains:"abcd",
-  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; &copy; <a href="https://carto.com/attributions">CARTO</a>'
-}).addTo(map);
-var osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
-  maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+/* ---------------- basemaps ----------------
+   CARTO began requiring an API key on 25 September 2026; keyless requests
+   now return tiles watermarked "API KEY REQUIRED". Everything below is
+   keyless. If you want the CARTO Positron look back, get a free key at
+   carto.com/basemaps/apikey (5M tiles/month non-commercial) and paste it
+   into CARTO_KEY — a Positron option then appears in the layer switcher. */
+var CARTO_KEY = "";
+
+var OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+
+var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {maxZoom:19, attribution:OSM_ATTR});
+
+var gray = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+  {maxZoom:16, attribution:'Tiles &copy; Esri'});
+
+var topo = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",
+  {maxZoom:17, subdomains:"abc",
+   attribution:OSM_ATTR + ', SRTM | &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'});
+
+var bases = {"Standard":osm, "Muted":gray, "Terrain":topo};
+if (CARTO_KEY){
+  bases["Positron"] = L.tileLayer(
+    "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=" + CARTO_KEY,
+    {maxZoom:18, subdomains:"abcd", attribution:OSM_ATTR + ', &copy; <a href="https://carto.com/attributions">CARTO</a>'});
+}
+
+osm.addTo(map);
+L.control.layers(bases, null, {position:"bottomright"}).addTo(map);
+
+/* If a basemap fails or is key-gated, fall back to plain OpenStreetMap. */
+var warned = {};
+Object.keys(bases).forEach(function(name){
+  var layer = bases[name];
+  if (layer === osm) return;
+  var misses = 0;
+  layer.on("tileerror", function(){
+    if (++misses < 4 || warned[name] || !map.hasLayer(layer)) return;
+    warned[name] = true;
+    map.removeLayer(layer); osm.addTo(map);
+    var w = document.getElementById("tilewarn");
+    if (w){ w.textContent = name + " tiles unavailable — switched to OpenStreetMap."; w.style.display = "block"; }
+  });
 });
-var terrain=L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{
-  maxZoom:18,subdomains:"abcd",
-  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &middot; &copy; <a href="https://carto.com/attributions">CARTO</a>'
-});
-L.control.layers({"Plain":carto,"Detailed":terrain,"Standard OSM":osm},null,{position:"bottomright"}).addTo(map);
 
 var byId={};
 function index(arr){arr.forEach(function(s){byId[s[0]]=s;});}
-index(SHARED);index(SV);index(BZ);
+index(STOPS);
 
 function popup(s,colour){
   return '<span class="pt">Day '+s[4]+'</span><span class="pn2" style="color:'+colour+'">'+s[1]+'</span>'+s[6];
@@ -270,9 +274,7 @@ function build(stops,legs,cls,colour){
   return g;
 }
 
-var gShared=build(SHARED,L_SHARED,"",INK);
-var gSV=build(SV,L_SV,"sv",JADE);
-var gBZ=build(BZ,L_BZ,"bz",LAG);
+var gRoute=build(STOPS,LEGS,"bz",LAG);
 
 function bounds(sets){
   var pts=[];
@@ -290,8 +292,8 @@ function row(s,cls){
   b.addEventListener("click",function(){
     map.flyTo([s[2],s[3]],s[5]==="spur"?11:10,{duration:.9});
     setTimeout(function(){
-      [gShared,gSV,gBZ].forEach(function(g){
-        g.eachLayer(function(l){ if(l.getLatLng&&l.getLatLng().lat===s[2]&&map.hasLayer(g)) l.openPopup(); });
+      gRoute.eachLayer(function(l){
+        if(l.getLatLng&&l.getLatLng().lat===s[2]) l.openPopup();
       });
     },950);
   });
@@ -299,33 +301,16 @@ function row(s,cls){
 }
 function head(t){var p=document.createElement("p");p.className="grp";p.textContent=t;return p;}
 
-function renderList(mode){
+function renderList(){
   stopsEl.innerHTML="";
-  stopsEl.appendChild(head("Days 1–11 · shared spine"));
-  SHARED.forEach(function(s){stopsEl.appendChild(row(s));});
-  if(mode!=="bz"){
-    stopsEl.appendChild(head("Days 13–19 · El Salvador tail"));
-    SV.forEach(function(s){stopsEl.appendChild(row(s,"sv"));});
-  }
-  if(mode!=="sv"){
-    stopsEl.appendChild(head("Days 12–19 · Belize tail"));
-    BZ.forEach(function(s){stopsEl.appendChild(row(s,"bz"));});
-  }
+  stopsEl.appendChild(head("The circle · days 0–20"));
+  STOPS.forEach(function(s){stopsEl.appendChild(row(s,"bz"));});
 }
 
-/* ---------------- toggle ---------------- */
-var btns={both:document.getElementById("b-both"),sv:document.getElementById("b-sv"),bz:document.getElementById("b-bz")};
-function show(mode){
-  [gShared,gSV,gBZ].forEach(function(g){ if(map.hasLayer(g)) map.removeLayer(g); });
-  gShared.addTo(map);
-  var sets=[SHARED];
-  if(mode!=="bz"){ gSV.addTo(map); sets.push(SV); }
-  if(mode!=="sv"){ gBZ.addTo(map); sets.push(BZ); }
-  Object.keys(btns).forEach(function(k){ btns[k].setAttribute("aria-pressed", k===mode?"true":"false"); });
-  renderList(mode);
-  map.fitBounds(bounds(sets),{animate:true,duration:.8});
-}
-Object.keys(btns).forEach(function(k){ btns[k].addEventListener("click",function(){ show(k); }); });
+/* ---------------- draw ---------------- */
+gRoute.addTo(map);
+renderList();
+map.fitBounds(bounds([STOPS]),{animate:false});
 
 /* ---------------- mobile collapse ---------------- */
 var panel=document.getElementById("panel"), cb=document.getElementById("collapse");
@@ -335,7 +320,6 @@ cb.addEventListener("click",function(){
   cb.setAttribute("aria-expanded",min?"false":"true");
 });
 
-show("both");
 })();
 </script>
 </body>

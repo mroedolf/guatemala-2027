@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guatemala + Belize · The circle · 30 Jan – 19 Feb 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Karla:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E7EFF1;
+  --card:#F3F9FA;
+  --ink:#08222A;
+  --soft:#4A646E;
+  --lagoon:#0A6B78;
+  --mango:#8A5806;
+  --coral:#A63A28;
+  --line:#BFD2D6;
+  --line-2:#D8E5E8;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Karla",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.62;font-weight:400;
+}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px 96px}
+
+/* ---------- masthead ---------- */
+.mast{padding:56px 0 8px}
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--lagoon);margin:0 0 22px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+}
+.eyebrow span{color:var(--soft)}
+h1{
+  font-family:var(--serif);font-weight:600;font-size:clamp(40px,7.2vw,74px);
+  line-height:.98;letter-spacing:-.022em;margin:0 0 20px;max-width:15ch;
+}
+h1 em{font-style:italic;font-weight:500;color:var(--lagoon)}
+.standfirst{font-size:clamp(18px,2.2vw,21px);line-height:1.5;max-width:56ch;color:var(--soft);margin:0 0 34px}
+
+.facts{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 44px;
+}
+.fact{background:var(--paper);padding:16px 18px}
+.fact dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+.fact dd{margin:0;font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.25}
+
+/* ---------- signature: sounding profile ---------- */
+.profile{margin:0 0 12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:20px 0 8px}
+.profile-title{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--soft);margin:0 0 14px}
+.profile svg{width:100%;height:auto;display:block;overflow:visible}
+.pl{font-family:var(--mono);font-size:8.6px;fill:var(--soft);letter-spacing:.02em}
+.pn{font-family:var(--sans);font-size:10px;fill:var(--ink);font-weight:600}
+.caption{font-family:var(--mono);font-size:11px;color:var(--soft);margin:14px 0 0;line-height:1.5}
+
+/* ---------- gallery ---------- */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:32px 0 56px}
+figure{margin:0}
+.strip img,.duo img{width:100%;display:block;background:var(--line-2);object-fit:cover;border:1px solid var(--line)}
+.strip img{aspect-ratio:4/5}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:34px 0}
+.duo img{aspect-ratio:3/2}
+figcaption{font-family:var(--mono);font-size:10.5px;color:var(--soft);margin-top:7px;line-height:1.45}
+
+/* ---------- sections ---------- */
+section{margin:0 0 68px;scroll-margin-top:20px}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(27px,3.6vw,38px);letter-spacing:-.015em;line-height:1.1;margin:0 0 6px}
+.sub{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--lagoon);margin:0 0 26px}
+h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:38px 0 10px;letter-spacing:-.01em}
+p{margin:0 0 16px;max-width:70ch}
+a{color:var(--lagoon)}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px;min-width:520px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-2);vertical-align:top}
+thead th{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--paper);background:var(--ink);border-bottom:none;font-weight:500;white-space:nowrap;
+}
+tbody tr:last-child td{border-bottom:none}
+td.num,th.num{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+tfoot td{background:#DDE9EB;font-weight:700;border-top:1px solid var(--ink);border-bottom:none}
+.pick{background:#DEEBED}
+.pick td:first-child{box-shadow:inset 3px 0 0 var(--lagoon)}
+
+/* ---------- day spine ---------- */
+.spine{position:relative;margin:0;padding:0 0 0 62px;list-style:none}
+.spine::before{content:"";position:absolute;left:19px;top:10px;bottom:24px;width:1px;background:var(--line)}
+.day{position:relative;margin:0 0 8px;padding:15px 18px;background:var(--card);border:1px solid var(--line-2)}
+.day::before{
+  content:attr(data-d);position:absolute;left:-62px;top:15px;width:38px;height:38px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:12.5px;font-weight:500;
+  background:var(--paper);border:1px solid var(--ink);border-radius:50%;color:var(--ink);
+}
+.day.move{background:transparent;border-style:dashed;border-color:var(--line)}
+.day.move::before{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.day.buffer{background:transparent;border-color:var(--mango)}
+.dhead{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:5px}
+.date{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.place{font-family:var(--serif);font-size:19.5px;font-weight:600;letter-spacing:-.012em}
+.day p{font-size:15.5px;line-height:1.55;margin:0;max-width:64ch;color:#1E353D}
+.tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;padding:3px 7px;border:1px solid currentColor;white-space:nowrap}
+.t-lock{color:var(--coral)}
+.t-flex{color:var(--lagoon)}
+.t-move{color:var(--soft)}
+.t-buf{color:var(--mango)}
+.flag{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;padding:3px 7px;background:var(--ink);color:var(--paper);white-space:nowrap}
+
+/* ---------- key / callouts ---------- */
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 28px;padding:14px 16px;border:1px solid var(--line);background:var(--card)}
+.key div{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--soft)}
+.note{border-left:3px solid var(--lagoon);padding:2px 0 2px 18px;margin:26px 0}
+.note.warn{border-left-color:var(--coral)}
+.note.money{border-left-color:var(--mango)}
+.note p{margin:0 0 8px}
+.note p:last-child{margin:0}
+.note strong{font-family:var(--serif);font-size:17px}
+
+ul{margin:0 0 18px;padding-left:20px;max-width:70ch}
+li{margin-bottom:9px}
+.tight li{margin-bottom:5px}
+
+footer{border-top:1px solid var(--ink);padding-top:22px;font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--soft)}
+footer p{max-width:none}
+
+@media(max-width:680px){
+  body{font-size:16px}
+  .wrap{padding:0 18px 64px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip figure:last-child{display:none}
+  .duo{grid-template-columns:1fr}
+  .spine{padding-left:0}
+  .spine::before{display:none}
+  .day::before{position:static;margin:0 0 9px;width:32px;height:32px;font-size:11.5px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .strip,.duo{break-inside:avoid}
+  section{margin-bottom:28px}
+  .day{break-inside:avoid}
+  thead th{background:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* --- site nav (added for GitHub Pages) --- */
+.sitenav{display:flex;gap:2px;flex-wrap:wrap;padding:14px 0 0;margin:0 0 8px}
+.sitenav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;color:var(--soft);padding:7px 12px;border:1px solid var(--line)}
+.sitenav a:hover{background:var(--card);color:var(--ink)}
+.sitenav a[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+figure.noimg img{display:none}
+figure.noimg figcaption{border-left:3px solid var(--line);padding-left:12px;margin-top:0}
+@media print{.sitenav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="sitenav">
+  <a href="./">Overview</a>
+  <a href="plan.html" aria-current="page">The plan</a>
+  <a href="map.html">Map</a>
+</nav>
+
+<header class="mast">
+  <p class="eyebrow">The plan <span>·</span> <span>Flights booked</span> <span>·</span> <span>30 January – 19 February 2027</span></p>
+  <h1>A circle, closed by <em>a short flight</em></h1>
+  <p class="standfirst">Nineteen days: the Guatemalan highlands, a night on an erupting volcano, Tikal, down to the Caribbean and up a jungle gorge, across the bay into Belize, four nights on the reef, a cave full of Maya skeletons — then a fifty-minute flight home from Flores. No road travelled twice, no day over seven hours, and nothing at all to do on the last one.</p>
+
+  <dl class="facts">
+    <div class="fact"><dt>On the ground</dt><dd>19 days<br>20 nights</dd></div>
+    <div class="fact"><dt>Land</dt><dd>Sat 30 Jan<br>22:00</dd></div>
+    <div class="fact"><dt>Depart</dt><dd>Fri 19 Feb<br>10:30</dd></div>
+    <div class="fact"><dt>Mid-range budget</dt><dd>≈ €3,990 pp</dd></div>
+    <div class="fact"><dt>Longest day</dt><dd>≈ 7 h<br>on day 10</dd></div>
+  </dl>
+</header>
+
+<div class="profile">
+  <p class="profile-title">The shape — anticlockwise, and the loop closes in the air</p>
+  <svg viewBox="0 0 900 200" role="img" aria-label="Diagram of the circular route: Guatemala City, the highlands, Flores, the Caribbean coast, Belize, and back to Flores by road then Guatemala City by air">
+    <path d="M 70 150 C 70 70, 230 48, 380 46" fill="none" stroke="#0A6B78" stroke-width="2.6"/>
+    <path d="M 380 46 C 470 46, 520 120, 580 160 C 640 196, 760 190, 820 150 C 860 122, 830 70, 700 56 C 600 45, 470 44, 380 46"
+      fill="none" stroke="#0A6B78" stroke-width="2.6"/>
+    <path d="M 380 46 C 300 30, 150 60, 70 150" fill="none" stroke="#0A6B78" stroke-width="2.25" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <g fill="#0A6B78">
+      <circle cx="70" cy="150" r="5.5"/><circle cx="165" cy="78" r="4"/><circle cx="270" cy="52" r="4"/>
+      <circle cx="380" cy="46" r="5.5"/><circle cx="540" cy="130" r="4"/><circle cx="610" cy="172" r="4"/>
+      <circle cx="800" cy="163" r="4"/><circle cx="820" cy="96" r="4"/><circle cx="640" cy="52" r="4"/>
+    </g>
+    <text class="pn" x="70" y="170" text-anchor="middle">Guatemala City</text>
+    <text class="pl" x="70" y="182" text-anchor="middle">start &amp; finish</text>
+    <text class="pn" x="165" y="68" text-anchor="middle">Antigua</text>
+    <text class="pn" x="268" y="42" text-anchor="middle">Atitlán</text>
+    <text class="pn" x="380" y="34" text-anchor="middle">Flores / Tikal</text>
+    <text class="pn" x="520" y="124" text-anchor="middle">Río Dulce</text>
+    <text class="pn" x="610" y="190" text-anchor="middle">Livingston</text>
+    <text class="pn" x="808" y="180" text-anchor="middle">Punta Gorda</text>
+    <text class="pn" x="846" y="92" text-anchor="middle">Caye Caulker</text>
+    <text class="pn" x="648" y="42" text-anchor="middle">San Ignacio</text>
+    <text class="pl" x="215" y="118" text-anchor="middle">dotted = the 50-minute flights that open and close the loop</text>
+  </svg>
+  <p class="caption">Flores is the hinge. You fly in on day 8, run the whole Caribbean and Belize loop by road, boat and one small plane, come back overland on day 18 — and fly out again. The long westward haul that used to end the trip has gone entirely.</p>
+</div>
+
+<div class="strip">
+  <figure><img src="https://lh3.googleusercontent.com/place-photos/AG9NLjAO7TuL9WXkgg70_o9rS3OeF5zEjHTBKUoVOMTM74cx124-LlJqL8p6J8BLclKhArrseUlCzeelEgwUUcsUp_qniFk3Akq0RD-sQ1s6PCMWozHR_pJOcPzp57SSjpcYK3yyr2TbsE9ycOMDnoU=s4800-w800-h600" alt="Temple pyramids rising above the jungle canopy at Tikal" loading="lazy"><figcaption>Tikal — day 9</figcaption></figure>
+  <figure><img src="https://lh3.googleusercontent.com/place-photos/AG9NLjAuS3vzKAXqZL04-wd_J_q6FDKA3zF_Q23A6zEZDgSSP1Uv_WowR5qBaHaqOVNfY3X6HNANhjEhiP9EwSIA-v-AoI0dSiM2v0bhsOTWabowpxgWzzs4z6VIxjQIYGQC6YpINlRr-yMtSsxMDX61taCiRA=s4800-w800-h600" alt="The shallow turquoise water off Caye Caulker, Belize" loading="lazy"><figcaption>Caye Caulker — days 12–15</figcaption></figure>
+  <figure><img src="https://lh3.googleusercontent.com/place-photos/AG9NLjAb-VXq29lNZqQQXrQ1d8SSOZnL-blJjQIuvFT1DTxCsidi-uTI7cIRN_MJdVF98AOb81T2C4UM-jmFH3UIJDZfph33tUgREaBaiAzQwsv2ZHdux633ROaMpleigtkoQVCQ0Tb81kjwBL1CYeg=s4800-w800-h600" alt="Snorkellers over the reef at Hol Chan Marine Reserve" loading="lazy"><figcaption>Hol Chan — day 13</figcaption></figure>
+</div>
+
+<!-- ================= FLIGHTS ================= -->
+<section id="flights">
+  <h2>Your flights</h2>
+  <p class="sub">Booked · Air Canada via Montreal · Economy Standard</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>Flight</th><th>Leg</th><th class="num">Date</th><th class="num">Times</th><th class="num">Duration</th><th>Meal</th></tr></thead>
+    <tbody>
+      <tr><td class="num">AC 833</td><td>Brussels → Montreal</td><td class="num">Sat 30 Jan</td><td class="num">10:00 → 12:00</td><td class="num">8 h</td><td>Meal + snack</td></tr>
+      <tr style="background:#E8F0F1"><td class="num">—</td><td colspan="3" style="color:var(--soft)">Connect at Montréal-Trudeau</td><td class="num">5 h 25 m</td><td style="color:var(--soft)">Eat here</td></tr>
+      <tr><td class="num">AC 1368</td><td>Montreal → Guatemala City</td><td class="num">Sat 30 Jan</td><td class="num">17:25 → 22:00</td><td class="num">5 h 35 m</td><td><strong>Buy on board only</strong></td></tr>
+      <tr><td class="num">AC 1369</td><td>Guatemala City → Montreal</td><td class="num">Fri 19 Feb</td><td class="num">10:30 → 16:45</td><td class="num">5 h 15 m</td><td><strong>Buy on board only</strong></td></tr>
+      <tr style="background:#E8F0F1"><td class="num">—</td><td colspan="3" style="color:var(--soft)">Connect at Montréal-Trudeau</td><td class="num">2 h 05 m</td><td style="color:var(--soft)">The tight one</td></tr>
+      <tr><td class="num">AC 832</td><td>Montreal → Brussels</td><td class="num">Fri 19 Feb</td><td class="num">18:50 → 07:50 <span style="color:var(--soft)">(+1)</span></td><td class="num">7 h</td><td>Meal + breakfast</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>All four legs are Air Canada on an Airbus A330-300 with wifi. Booking classes K outbound and T inbound, Economy Standard, one 23 kg checked bag each way. A Canadian <strong>eTA</strong> is required in both directions — CAD $7 on the official Canada.ca portal.</p>
+
+  <div class="note warn">
+    <p><strong>Neither Guatemala leg feeds you.</strong> The transatlantic flights include a meal; both Montreal–Guatemala sectors are buy-on-board. You land at 22:00 after five and a half hours with nothing included — eat properly in Montreal.</p>
+    <p><strong>The 2h05 return connection is the soft spot.</strong> Above minimum and on one ticket, so Air Canada owes you a rebooking if it slips. But it's Montreal in February. Don't check anything you'd be stranded without.</p>
+  </div>
+
+  <h3>Internal legs</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Day</th><th>Leg</th><th>How</th><th class="num">Time</th><th class="num">Cost</th></tr></thead>
+    <tbody>
+      <tr><td class="num">00</td><td>Airport → Guatemala City hotel</td><td>Uber or hotel pickup</td><td class="num">20 min</td><td class="num">€8–20</td></tr>
+      <tr><td class="num">01</td><td>Guatemala City → Antigua</td><td>Shared or private shuttle</td><td class="num">1 h</td><td class="num">€14–50</td></tr>
+      <tr><td class="num">05</td><td>Antigua → Chichicastenango → Panajachel</td><td>Combined market shuttle, 07:00 and 14:00</td><td class="num">full day</td><td class="num">≈ €30</td></tr>
+      <tr class="pick"><td class="num">08</td><td>Panajachel → Guatemala City → Flores</td><td>Shuttle, then Avianca or TAG</td><td class="num">3 h + 50 min</td><td class="num">€85–120</td></tr>
+      <tr><td class="num">10</td><td>Flores → Río Dulce</td><td>Bus (Fuente del Norte, Litegua)</td><td class="num">4–5 h</td><td class="num">€10–15</td></tr>
+      <tr class="pick"><td class="num">10</td><td>Río Dulce → Livingston</td><td>Lancha down the gorge</td><td class="num">2 h</td><td class="num">€15–25</td></tr>
+      <tr class="pick"><td class="num">11</td><td>Livingston → Punta Gorda</td><td>Boat — Belize Transfers / Requena's</td><td class="num">1 h 30 m</td><td class="num">US$60</td></tr>
+      <tr><td class="num">12</td><td>Punta Gorda → Belize City</td><td>Tropic Air</td><td class="num">≈ 1 h</td><td class="num">€90–130</td></tr>
+      <tr><td class="num">12</td><td>Belize City → Caye Caulker</td><td>Water taxi</td><td class="num">45–60 min</td><td class="num">€22–28</td></tr>
+      <tr><td class="num">16</td><td>Caye Caulker → San Ignacio</td><td>Water taxi, then bus</td><td class="num">3–4 h</td><td class="num">€30–50</td></tr>
+      <tr><td class="num">18</td><td>San Ignacio → Flores → Guatemala City</td><td>Shuttle via Benque Viejo, then Avianca or TAG</td><td class="num">3–4 h + 50 min</td><td class="num">€100–145</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note">
+    <p><strong>The Livingston boat runs 11:00, Monday to Friday.</strong> Your crossing is Wednesday 10 February, which is fine — but it's the one link with no same-day alternative, in small boats that some operators cap at twelve. Book it, and keep the fallback in mind: Livingston → Puerto Barrios lanchas run every half hour, and a daily 10:30 boat crosses from Puerto Barrios to Punta Gorda.</p>
+  </div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section id="plan">
+  <h2>The 19 days</h2>
+  <p class="sub">Sat 30 January – Fri 19 February 2027</p>
+
+  <div class="key">
+    <div><span class="tag t-lock">Locked</span> Date-dependent or booked ahead</div>
+    <div><span class="tag t-flex">Flex</span> Move, shorten or reorder freely</div>
+    <div><span class="tag t-move">Transit</span> A travel day, not a sightseeing day</div>
+    <div><span class="tag t-buf">Buffer</span> Deliberately empty — your insurance</div>
+  </div>
+
+  <ol class="spine">
+    <li class="day move" data-d="00">
+      <div class="dhead"><span class="date">Sat 30 Jan</span><span class="place">Land at 22:00</span><span class="tag t-lock">Locked</span></div>
+      <p>Nineteen hours door to door. Twenty minutes to a hotel in Zona 10 or Zona 13 — not an hour's drive to Antigua at midnight. The circle starts and finishes in the same place, and tonight that just means a bed near the airport.</p>
+    </li>
+    <li class="day" data-d="01">
+      <div class="dhead"><span class="date">Sun 31 Jan</span><span class="place">Guatemala City, then Antigua</span><span class="tag t-flex">Flex</span></div>
+      <p>Sunday is the wrong day for the museums — Popol Vuh and Ixchel both close — but the right day for <strong>Zona 1</strong>. The Plaza Mayor fills with families, marimba and street food, and the Sexta is pedestrianised. A slow morning is all you'll want after nineteen hours in the air anyway.</p>
+      <p style="margin-top:9px">Transfer to Antigua in the afternoon, an hour by road. Most people skip the capital entirely; giving it a morning costs nothing and means the loop genuinely closes where it began.</p>
+    </li>
+    <li class="day" data-d="02">
+      <div class="dhead"><span class="date">Mon 1 Feb</span><span class="place">Antigua, and coffee</span><span class="tag t-flex">Flex</span></div>
+      <p>Your one unhurried Antigua day before the volcano. Cobbles, ruined convents, the market, and Cerro de la Cruz late afternoon for the Agua view. February is harvest, so a working finca tour is at its best right now — picking, de-pulping, drying patios.</p>
+      <p style="margin-top:9px">Confirm the Acatenango trek in person and check the INSIVUMEH bulletin. If you'd rather test your legs than drink coffee, Pacaya is two hours up to active lava fields, about €32 — but it's one or the other now.</p>
+    </li>
+    <li class="day move" data-d="03">
+      <div class="dhead"><span class="date">Tue 2 Feb</span><span class="place">Acatenango, up</span><span class="tag t-lock">Locked</span></div>
+      <p>Six to seven hours of sustained uphill on volcanic scree to base camp above 3,500 m, with Fuego erupting through the night a ridge away. Rent the down jacket and sleeping bag — it approaches freezing. The 4×4 shortcut was banned for good in July 2026.</p>
+    </li>
+    <li class="day" data-d="04">
+      <div class="dhead"><span class="date">Wed 3 Feb</span><span class="place">Summit, descend, collapse</span><span class="tag t-lock">Locked</span></div>
+      <p>4 a.m. push for sunrise above the clouds, then down. Back in Antigua by early afternoon with legs that no longer work.</p>
+    </li>
+    <li class="day move" data-d="05">
+      <div class="dhead"><span class="date">Thu 4 Feb</span><span class="place">Chichicastenango → Lake Atitlán</span><span class="tag t-lock">Locked</span></div>
+      <p>One shuttle leaves Antigua at 07:00 for the market and continues to Panajachel at 14:00 — market day and the transfer in a single €30 booking. Chichicastenango only trades Thursdays and Sundays, which is why the whole trip is pinned to this date. Hire a guide at the market.</p>
+    </li>
+    <li class="day" data-d="06">
+      <div class="dhead"><span class="date">Fri 5 Feb</span><span class="place">Village-hopping by lancha</span><span class="tag t-flex">Flex</span></div>
+      <p>San Juan la Laguna for weaving and natural-dye co-operatives, Santa Cruz and Jaibalito for the quiet end. Cross before the afternoon wind — February is the calmest month on the water.</p>
+    </li>
+    <li class="day" data-d="07">
+      <div class="dhead"><span class="date">Sat 6 Feb</span><span class="place">Indian Nose at sunrise</span><span class="tag t-flex">Flex</span></div>
+      <p>With a guide, not alone — the lake trails have a real mugging history. Afternoon: kayak, swim, or a dock and a book. Last highland day; from here it's hot until you fly home.</p>
+    </li>
+    <li class="day move" data-d="08">
+      <div class="dhead"><span class="date">Sun 7 Feb</span><span class="place">Atitlán → Flores, by air</span><span class="tag t-move">Transit</span></div>
+      <p>Early shuttle from Panajachel to Guatemala City airport, about three hours, then the 50-minute flight north. On the island at Flores by mid-afternoon. This is the leg that used to be two nine-hour shuttles through Semuc Champey.</p>
+    </li>
+    <li class="day" data-d="09">
+      <div class="dhead"><span class="date">Mon 8 Feb</span><span class="place">Tikal</span><span class="tag t-lock">Locked</span></div>
+      <p>Gates open at 6 a.m. — go then, for howler monkeys roaring in the canopy, and hire a guide. Skip the paid sunrise tour: the canopy blocks the view. Entry around €18. The Petén feels nothing like the highlands you left yesterday.</p>
+    </li>
+    <li class="day move" data-d="10">
+      <div class="dhead"><span class="date">Tue 9 Feb</span><span class="place">Down to the Caribbean</span><span class="tag t-move">Transit</span></div>
+      <p>The longest day, and the best-looking one. Morning bus south from Flores to Río Dulce, four to five hours through lowland cattle country. Then swap the bus for a <strong>lancha and run the gorge</strong> — two hours down the Río Dulce between limestone walls hung with jungle, past egrets, a hot spring that pours into the river, and the Castillo de San Felipe at the top end. You arrive in Livingston by water, because no road reaches it.</p>
+      <p style="margin-top:9px">About seven hours door to door, but the second half is the best journey in Guatemala. Start early — the lanchas thin out mid-afternoon.</p>
+    </li>
+    <li class="day move" data-d="11">
+      <div class="dhead"><span class="date">Wed 10 Feb</span><span class="place">Livingston → Punta Gorda</span><span class="tag t-lock">Locked</span></div>
+      <p>A morning in Livingston first: Garífuna Guatemala, drum-driven, with a language and a kitchen that belong to neither Guatemala nor Belize. Eat <em>tapado</em>, the coconut seafood stew, before you go. The boat leaves at <strong>11:00, Monday to Friday</strong>, ninety minutes across the Bay of Honduras.</p>
+      <p style="margin-top:9px">Punta Gorda is the least-visited corner of Belize — Garífuna, Kriol, Maya and East Indian, about 5,000 people, almost no tourists. Guatemala charges nothing to leave.</p>
+    </li>
+    <li class="day move" data-d="12">
+      <div class="dhead"><span class="date">Thu 11 Feb</span><span class="place">→ Caye Caulker</span><span class="tag t-move">Transit</span></div>
+      <p>Tropic Air up the coast to Belize City — an hour in a small plane over the reef and the Maya Mountains, against six to eight hours on the southern highway — then the water taxi out. No cars on the island: golf carts, bicycles, sand streets. Drop the bag and swim.</p>
+    </li>
+    <li class="day" data-d="13">
+      <div class="dhead"><span class="date">Fri 12 Feb</span><span class="place">Hol Chan and Shark Ray Alley</span><span class="tag t-flex">Flex</span></div>
+      <p>The reason you came. Nurse sharks, southern stingrays, turtles, eagle rays, moray eels and tarpon, in clear shallow water on a protected cut through the barrier reef. Half day €70–90 including the park fee; full day with three or four sites €90–115 with lunch. Book it the day before and ask about the forecast.</p>
+    </li>
+    <li class="day" data-d="14">
+      <div class="dhead"><span class="date">Sat 13 Feb</span><span class="place">Go deeper, or don't</span><span class="tag t-flex">Flex</span></div>
+      <p>A day of local diving runs €110–150. The Blue Hole is €300–370 and a long boat ride each way — spectacular as a geological object, not Belize's best diving. Or a manatee trip, or the Split, or a hammock.</p>
+    </li>
+    <li class="day buffer" data-d="15">
+      <div class="dhead"><span class="date">Sun 14 Feb</span><span class="place">Reef day, open</span><span class="tag t-buf">Buffer</span></div>
+      <p>Where the snorkel moves if Friday blows out, and where a second dive day goes if you've caught it. If neither, it's a day of nothing on an island that is extremely good at nothing.</p>
+    </li>
+    <li class="day move" data-d="16">
+      <div class="dhead"><span class="date">Mon 15 Feb</span><span class="place">→ San Ignacio</span><span class="tag t-move">Transit</span></div>
+      <p>Water taxi back to Belize City, then bus inland, three to four hours all in. San Ignacio is Belize's adventure hub — riverside and walkable, with a good market. Cahal Pech ruins are a 20-minute walk uphill if you arrive early.</p>
+    </li>
+    <li class="day" data-d="17">
+      <div class="dhead"><span class="date">Tue 16 Feb</span><span class="place">Actun Tunichil Muknal</span><span class="tag t-lock">Locked</span></div>
+      <p>The strangest day of the trip, and a good one to end on. Hike in across three river crossings, swim into the cave mouth, then wade chest-deep through dark chambers holding intact Maya pottery and 1,200-year-old skeletons, including the calcified "Crystal Maiden". No cameras — a tourist once dropped one on a skull. Licensed guides only, numbers capped, book weeks ahead. €100–130, seven to eight hours, closed shoes.</p>
+      <p style="margin-top:9px"><em>Not for everyone.</em> If tight, wet, dark spaces are a problem, Barton Creek cave by canoe, cave tubing, or Xunantunich's hand-cranked ferry all work instead.</p>
+    </li>
+    <li class="day move" data-d="18">
+      <div class="dhead"><span class="date">Wed 17 Feb</span><span class="place">San Ignacio → Guatemala City</span><span class="tag t-move">Transit</span><span class="flag">Border</span></div>
+      <p>Morning shuttle west across the Benque Viejo border to Flores, three to four hours, then the afternoon flight to Guatemala City — fifty minutes over everything you've just spent ten days crossing. Pay the BZ$40 Belize exit fee at the border, about €18, receipted. In a Guatemala City hotel by evening, twenty minutes from the airport.</p>
+    </li>
+    <li class="day buffer" data-d="19">
+      <div class="dhead"><span class="date">Thu 18 Feb</span><span class="place">The city, properly</span><span class="tag t-buf">Buffer</span></div>
+      <p>A free day with the airport twenty minutes away — and a Thursday, which matters: Thursday and Friday are the only days when everything in Guatemala City is open. <strong>Popol Vuh and Ixchel</strong> share a campus in Zona 10, pre-Hispanic Maya art in one and Guatemalan Indigenous dress in the other, Q70 for the pair, cash only, both 9:00–17:00.</p>
+      <p style="margin-top:9px">Having just spent three weeks in the villages those textiles come from, you will read that collection completely differently from how you would have on day one. That is the argument for ending here rather than rushing out. Antigua is an hour each way if you'd rather. Repack at leisure.</p>
+    </li>
+    <li class="day move" data-d="20">
+      <div class="dhead"><span class="date">Fri 19 Feb</span><span class="place">Guatemala City → Brussels</span><span class="tag t-lock">Locked</span></div>
+      <p>Airport by 07:30 for the 10:30 departure. Montreal with two hours to spare, home at 07:50 Saturday.</p>
+    </li>
+  </ol>
+
+  <div class="duo">
+    <figure><img src="https://lh3.googleusercontent.com/place-photos/AG9NLjCBgTE9fkWqz4M-me0TrsjkuUu2-wAYPbkzzz-IEX55vyO-t9B2ae_JkLPL4ov4z0ir8KlLvNAxcFjgC_E8WdKUBaddCc2iEz9dzHD1l0b6IP3Qf-UZ76lURSed5YvDA6U8eXbFpnMz51jRiQ=s4800-w800-h600" alt="The jungle river approach to the Actun Tunichil Muknal cave in Belize" loading="lazy"><figcaption>Actun Tunichil Muknal · day 17. Three river crossings before you even reach the cave.</figcaption></figure>
+    <figure><img src="https://lh3.googleusercontent.com/place-photos/AG9NLjCXC73dlpybisxLmkFJeMdAaJJxKp5gxvKGtXmKeEci0a7IqEJch9YtGdNyOAH_mJ_ITdnHZn-Ys_V4jsbvbtNi2xrnTO8knzv1pk0NvFEFmfV14ckiIib6GGi0_h0rbKbAMiYErIHllZXS2GQ=s4800-w800-h600" alt="Lake Atitlán seen from San Pedro la Laguna" loading="lazy"><figcaption>Lake Atitlán · days 5–7. Boats instead of roads.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= WHY THIS ORDER ================= -->
+<section id="order">
+  <h2>Why this order</h2>
+  <p class="sub">Belize in the middle, not at the end</p>
+
+  <p>The earlier version ran the same loop clockwise and finished in Guatemala's Caribbean — which meant a nine-hour day on day 18, boat plus bus, to get back west in time for the flight. Turning the circle the other way fixes it, because <strong>Flores does the work twice</strong>: you fly in on day 8 and out on day 18, and a fifty-minute flight replaces a day on the road.</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>&nbsp;</th><th>Belize last</th><th>Belize in the middle</th></tr></thead>
+    <tbody>
+      <tr><td>Longest single day</td><td>≈ 9 h (day 18)</td><td><strong>≈ 7 h (day 10)</strong></td></tr>
+      <tr><td>Where the long day sits</td><td>Second to last</td><td>Mid-trip, when you're fresh</td></tr>
+      <tr><td>Day before the flight home</td><td>Free</td><td>Free</td></tr>
+      <tr><td>Nights on Caye Caulker</td><td>4</td><td>4</td></tr>
+      <tr><td>Slack if a link fails</td><td>1 day</td><td>8 days</td></tr>
+      <tr><td>Mid-range cost</td><td>≈ €3,870</td><td>≈ €3,990</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>The extra €120 buys the second Flores flight. That's the whole price of the fix, and it's worth it: the fragile links — the Livingston boat, the Tropic Air hop — now sit on days 11 and 12, with more than a week of slack behind them. In the old order they were on days 16 and 17, with a long-haul breathing down your neck.</p>
+
+  <p>Two other gains fall out of it. The trip now <strong>warms up as it goes</strong> — cold highlands, then jungle, then Caribbean — instead of bouncing. And it ends on the ATM cave rather than a bus, which is a better last real day than anything the old order offered.</p>
+
+  <div class="note warn">
+    <p><strong>What it still doesn't include.</strong> Xunantunich — San Ignacio gets two nights, enough for the cave and Cahal Pech but not both ruins. If you'd rather have the hand-cranked ferry and El Castillo than the cave, swap them on day 17. And Semuc Champey stays out, for the reasons that started all this.</p>
+  </div>
+</section>
+
+<!-- ================= HEALTH ================= -->
+<section id="health">
+  <h2>Health prep</h2>
+  <p class="sub">Longest lead time of anything — start now</p>
+
+  <p>Book a travel clinic appointment. Vaccinations want <strong>eight to ten weeks</strong> before departure, so November is comfortable and January is cutting it fine.</p>
+
+  <h3>Vaccinations</h3>
+  <p><strong>Hepatitis A and typhoid</strong> are recommended for both countries, typhoid especially if you intend to eat street food. Make sure routine immunisations are current — the CDC notes childhood immunisation rates in both countries fell during the pandemic.</p>
+  <p><strong>Check your MMR specifically.</strong> Guatemala is in a significant measles outbreak with over 6,000 confirmed cases in 2026, and Belize recorded its first measles cases in 34 years in 2025, with local transmission in the Cayo district — exactly where San Ignacio and the ATM cave are.</p>
+  <p><strong>Rabies</strong> is worth raising given the cave, which is full of bats; guidance lists it for cave exploration and rural travel.</p>
+
+  <h3>Malaria and mosquitoes</h3>
+  <p>The highlands are clear — no malaria transmission in Guatemala City, Antigua or Lake Atitlán, all above 1,500 m. Risk sits in the lowlands: Petén, Izabal on the Caribbean coast, and Belize's Toledo and Cayo districts. This route spends days 8 to 18 at low altitude, so it's worth a specific conversation with the clinic rather than a shrug.</p>
+  <p><strong>Dengue is the more practical risk</strong>, endemic in both countries and present even in the highlands, with no vaccine that helps a traveller. Repellent, long sleeves at dusk, and screens or a fan at night do more than anything else, and the same habits cover Zika and chikungunya.</p>
+
+  <h3>Everyday</h3>
+  <p>Tap water is unsafe in both countries. Travellers' diarrhoea is the most likely thing to affect you — pack oral rehydration salts. Also: reef-safe sunscreen, motion sickness tablets (you have a river lancha, a bay crossing, a small plane and a water taxi), and closed shoes you don't mind destroying in the cave.</p>
+  <p>None of this is medical advice — it's the list to take to a travel clinic.</p>
+</section>
+
+<!-- ================= MONEY ================= -->
+<section id="money">
+  <h2>What it costs</h2>
+  <p class="sub">Per person, in euros, for the full 19 days</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>Line</th><th class="num">Backpacking</th><th class="num">Mid-range</th><th class="num">Comfortable</th></tr></thead>
+    <tbody>
+      <tr><td>Long-haul return <span style="color:var(--soft)">— booked, bag included</span></td><td class="num">865</td><td class="num">865</td><td class="num">865</td></tr>
+      <tr><td>Two Flores flights, the Tropic Air hop, the boats and buses</td><td class="num">320</td><td class="num">382</td><td class="num">430</td></tr>
+      <tr><td>Accommodation — 12 nights Guatemala</td><td class="num">216</td><td class="num">540</td><td class="num">1,260</td></tr>
+      <tr><td>Accommodation — 7 nights Belize</td><td class="num">210</td><td class="num">595</td><td class="num">1,225</td></tr>
+      <tr><td>Food and drink</td><td class="num">422</td><td class="num">671</td><td class="num">1,080</td></tr>
+      <tr><td>Shuttles, water taxis, lanchas</td><td class="num">150</td><td class="num">230</td><td class="num">400</td></tr>
+      <tr><td>Activities and entry fees</td><td class="num">300</td><td class="num">385</td><td class="num">650</td></tr>
+      <tr><td>Belize exit fee and sundries</td><td class="num">25</td><td class="num">25</td><td class="num">30</td></tr>
+      <tr><td>Contingency, 8%</td><td class="num">201</td><td class="num">295</td><td class="num">475</td></tr>
+    </tbody>
+    <tfoot><tr><td>Total</td><td class="num">≈ €2,710</td><td class="num">≈ €3,990</td><td class="num">≈ €6,420</td></tr></tfoot>
+  </table>
+  </div>
+
+  <p>The twentieth night is on Acatenango and sits inside the trek price. Vaccinations, insurance and the eTA are outside this table — budget €150–250 per person for the first two.</p>
+
+  <h3>Line items worth knowing</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Item</th><th class="num">Price</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Night transfer, airport → Antigua</td><td class="num">€45–80</td><td>Private, pre-booked. The one transfer not to improvise.</td></tr>
+      <tr><td>Acatenango overnight trek</td><td class="num">€75–110</td><td>Plus a €13 park fee. Gear rental usually included.</td></tr>
+      <tr><td>Antigua → Chichi → Panajachel shuttle</td><td class="num">≈ €30</td><td>Market day plus onward transfer. Thu and Sun only.</td></tr>
+      <tr><td>Tikal entry</td><td class="num">≈ €18</td><td>Guide extra, €18–28 shared.</td></tr>
+      <tr><td>Río Dulce → Livingston lancha</td><td class="num">€15–25</td><td>Shared boats run through the morning and early afternoon.</td></tr>
+      <tr><td>Livingston → Punta Gorda boat</td><td class="num">US$60</td><td>11:00, Mon–Fri. The one link with no same-day backup.</td></tr>
+      <tr><td>Tropic Air Punta Gorda → Belize City</td><td class="num">€90–130</td><td>Small aircraft, limited seats. Book ahead.</td></tr>
+      <tr><td>Hol Chan + Shark Ray Alley</td><td class="num">€70–90</td><td>Half day including the marine park fee.</td></tr>
+      <tr><td>ATM cave, full day</td><td class="num">€100–130</td><td>Licensed guides only, numbers capped. Book weeks ahead.</td></tr>
+      <tr><td>Caye Caulker bed</td><td class="num">€18–30 dorm<br>€55–110 private</td><td>February is peak. Book this before anything else in Belize.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p><strong>Cash.</strong> Guatemala runs on quetzales and is cash-heavy outside tourist towns. Belize takes US dollars everywhere at the fixed 2:1 rate. Keep small US dollars for the boat and the exit fee — Livingston and Punta Gorda both have limited ATMs, so don't arrive empty.</p>
+</section>
+
+<!-- ================= BOOKING ================= -->
+<section id="booking">
+  <h2>What to book, and when</h2>
+  <p class="sub">Roughly in order of urgency</p>
+
+  <h3>Now</h3>
+  <ul class="tight">
+    <li><s style="color:var(--soft)">The long-haul flights</s> — <strong>done.</strong> AC 833 / 1368 out, AC 1369 / 832 back</li>
+    <li><strong>Canadian eTA</strong> — CAD $7, official portal, both of you. It can be flagged for review, so don't leave it</li>
+    <li><strong>A travel clinic appointment</strong> — vaccinations need 8–10 weeks</li>
+    <li><strong>Caye Caulker accommodation</strong> — four nights in February peak, the most likely thing to sell out</li>
+  </ul>
+
+  <h3>Next, through November</h3>
+  <ul class="tight">
+    <li>The ATM cave tour — capped numbers, licensed operators only</li>
+    <li>The Acatenango trek, with an operator that reschedules rather than refunds</li>
+    <li>The Guatemala City hotel for the arrival night (30 January) and the final two (17–18 February), plus Antigua for 31 January and 1 February</li>
+    <li><strong>The Livingston–Punta Gorda boat and the Tropic Air hop</strong> — small capacity, and the two single points of failure in the circle</li>
+    <li>Travel insurance naming volcanic activity explicitly, and covering diving if you might dive</li>
+  </ul>
+
+  <h3>December and January</h3>
+  <ul class="tight">
+    <li>Both Flores flights — day 8 and day 18. Cheapest around six weeks out</li>
+    <li>Lake Atitlán, Flores, Livingston, Punta Gorda, San Ignacio, and the Guatemala City hotel for the last two nights</li>
+  </ul>
+
+  <h3>On the ground</h3>
+  <ul class="tight">
+    <li>The Chichicastenango shuttle, the Flores–Río Dulce bus, the gorge lancha, and the San Ignacio–Flores crossing</li>
+    <li>Snorkel and dive trips on Caye Caulker — a day ahead, so you can judge the weather</li>
+  </ul>
+</section>
+
+<!-- ================= PRACTICAL ================= -->
+<section id="practical">
+  <h2>Practical notes</h2>
+  <p class="sub">The things that actually go wrong</p>
+
+  <h3>Entry and exit</h3>
+  <p>A Belgian passport enters Guatemala visa-free with a 90-day CA-4 stamp. Belize is separate: many nationalities get 30 days visa-free, and you may be asked for proof of onward travel and funds. You also need the Canadian eTA for the Montreal connection in both directions. Passport valid six months beyond your stay.</p>
+  <p>You enter Belize by sea at Punta Gorda and leave by land at Benque Viejo, so the <strong>BZ$40 exit fee</strong> — about €18, made up of a BZ$30 exit charge, a BZ$7.50 conservation levy and a BZ$2.50 border development fee — falls on day 18. Payable in Belize or US dollars, receipted; keep the receipt until you're clear of the border. Guatemala charges nothing either way. Get your Guatemalan exit stamp in Livingston before boarding the boat: immigration is a three-minute walk up the hill from the pier.</p>
+
+  <h3>Guatemala City</h3>
+  <p>Stay in <strong>Zona 10 or Zona 14</strong> (leafy, restaurants, walkable after dark) or <strong>Zona 13</strong> if you want to be minutes from the terminal. Uber works well and is the sensible way to move around; Zona 1 is fine by day and worth the Sunday morning, but take a car back rather than walking after dark. Museums are cash-only in quetzales.</p>
+
+  <h3>The volcano</h3>
+  <p>Fuego entered a violent eruptive phase on 3 August 2026 — pyroclastic flows down six ravines, ash to 5,000–7,000 m, nearly 1,700 people evacuated. INSIVUMEH declared it over on 5 August and Acatenango reopened; as of 11 August the trek was running normally, with Fuego back to four to six explosions an hour. It recurs — March 2025, June 2025, February 2026. Check the daily bulletin before booking and again the morning of the trek.</p>
+
+  <h3>Roads, boats and weather</h3>
+  <p>In Guatemala the variable is roadblocks — common in the western and northern departments and occasionally on the roads into Guatemala City airport. Ask about <em>bloqueos</em> each morning before a travel day. In Belize the variable is wind: boat trips cancel and the water taxi gets lively. The bay crossing to Punta Gorda is open water and can be rough.</p>
+
+  <h3>Weather and packing</h3>
+  <p>February is the driest, clearest month in Guatemala and the middle of Belize's dry season. Highlands 15–25 °C by day, genuinely cold after dark, single digits at altitude. Petén, the Caribbean coast and Belize 24–32 °C and humid. Pack the warm layer for the first week and don't think about it again. Reef-safe sunscreen, a rash vest, repellent, closed shoes for the cave. Rent the cold-weather kit for Acatenango. You have 23 kg each.</p>
+
+  <h3>Timing quirks</h3>
+  <p>Carnival Monday and Tuesday fall on 8–9 February — your Tikal day and the run down to the Caribbean — with Ash Wednesday on the 10th. Expect <em>cascarones</em>, eggshells packed with confetti, in Guatemalan towns. Belize doesn't mark Carnival in February. Valentine's Day is your spare reef day. Semana Santa 2027 is late March, so you miss Antigua's biggest spectacle and its worst crowds.</p>
+</section>
+
+<footer>
+  <p>Flights are booked: AC 833 / AC 1368 outbound, AC 1369 / AC 832 inbound. All other prices are benchmarks from airline and operator listings gathered in August 2026, not quotes — park fees, tour caps, boat schedules and volcano access all move. The Livingston–Punta Gorda crossing in particular is worth reconfirming close to the date. Health information is a starting point for a travel clinic conversation, not medical advice.</p>
+  <p style="margin-top:14px">Photographs via Google Maps contributors: Fabienne Pétremand (Tikal), Shakil Ahmed (Caye Caulker), Claudia Thome (Hol Chan), stephen wilde (ATM cave), Alberto M Alcain (Atitlán).</p>
+</footer>
+
+
+</div>
+<script>
+document.querySelectorAll('figure img').forEach(function(img){
+  img.addEventListener('error', function(){
+    var f = img.closest('figure'); if (f) f.classList.add('noimg');
+  });
+});
+</script>
+</body>
+</html>
